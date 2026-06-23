@@ -1,0 +1,22 @@
+import pickle
+from pathlib import Path
+
+data = pickle.loads(Path(r"C:\Users\MehdiManjour\cdc-contract-db\probe_templates.pkl").read_bytes())
+templates = data["templates"]
+
+key_fields = {
+    "sec_b": ["SECURITY_REFERENCE", "SECURITY_FAMILY", "SECURITY_TYPE", "CURRENCY_CODE", "ISSUER_CODE", "UNITY_NOMINAL", "BID_PRICE", "OFFER_PRICE", "PARTITION_KEY"],
+    "sec_e": ["SECURITY_REFERENCE", "SECURITY_FAMILY", "SECURITY_TYPE", "CURRENCY_CODE", "ISSUER_CODE"],
+    "sp": ["SECURITY_REFERENCE", "BOOK_CODE", "CONTRACT_REFERENCE", "NOMINAL", "LONG_SHORT", "PARTITION_KEY", "VALUE_DATE", "TRADE_DATE"],
+    "loandepo": ["CONTRACT_REFERENCE", "BOOK_CODE", "CONTRACT_TYPE", "NOMINAL", "CURRENCY", "AMORTIZING_TYPE", "ENTITY_CODE", "COUNTERPARTY_CODE", "MATURITY_DATE", "VALUE_DATE", "ASSET_LIABILITY", "PARTITION_KEY"],
+    "account": ["CONTRACT_REFERENCE", "BOOK_CODE", "ACCOUNT_TYPE", "BALANCE", "CURRENCY", "RATE_TYPE", "ENTITY_CODE", "COUNTERPARTY_CODE", "ASSET_LIABILITY", "PARTITION_KEY"],
+    "repo": ["CONTRACT_REFERENCE", "BOOK_CODE", "REPO_TYPE", "SECURITY_REFERENCE", "SECURITY_NOMINAL", "CASH_NOMINAL", "CASH_CURRENCY", "PARTITION_KEY"],
+    "swap": ["CONTRACT_REFERENCE", "BOOK_CODE", "PAY_NOMINAL", "REC_NOMINAL", "PAY_RATE_TYPE", "REC_RATE_TYPE", "PARTITION_KEY"],
+    "forex": ["CONTRACT_REFERENCE", "BOOK_CODE", "CONTRACT_TYPE", "PURCHASE_CCY", "SALE_CCY", "PURCHASE_CCY_NOMINAL", "SALE_CCY_NOMINAL", "COUNTERPARTY_CODE", "PARTITION_KEY"],
+}
+
+for name, fields in key_fields.items():
+    t = templates.get(name, {})
+    print(f"\n=== {name} ===")
+    for f in fields:
+        print(f"  {f}: {t.get(f)}")

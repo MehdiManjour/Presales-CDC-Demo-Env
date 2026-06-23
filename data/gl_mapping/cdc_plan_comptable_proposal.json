@@ -1,0 +1,464 @@
+{
+  "reference_context": 92375,
+  "cdc_context": 92382,
+  "mapping_table": "GL_REC_MAPPING",
+  "dimension_1_field": "ATTRIBUTE_9",
+  "reco_set": {
+    "id": 262,
+    "code": "CASA Reco Param"
+  },
+  "reference_summary": [
+    {
+      "input_table": "ACCOUNT",
+      "distinct_attr9": 204,
+      "mapping_rows": 213
+    },
+    {
+      "input_table": "FACILITY",
+      "distinct_attr9": 18,
+      "mapping_rows": 18
+    },
+    {
+      "input_table": "FOREX",
+      "distinct_attr9": 1,
+      "mapping_rows": 2
+    },
+    {
+      "input_table": "LIQUIDITY_FACILITY",
+      "distinct_attr9": 8,
+      "mapping_rows": 8
+    },
+    {
+      "input_table": "LOANDEPO",
+      "distinct_attr9": 46,
+      "mapping_rows": 81
+    },
+    {
+      "input_table": "REPO",
+      "distinct_attr9": 18,
+      "mapping_rows": 20
+    },
+    {
+      "input_table": "SECURITY_POSITIONS",
+      "distinct_attr9": 49,
+      "mapping_rows": 62
+    },
+    {
+      "input_table": "SWAP",
+      "distinct_attr9": 2,
+      "mapping_rows": 4
+    }
+  ],
+  "proposal": [
+    {
+      "produit": "LOANDEPO",
+      "contract_type": "DEPOPLANSPEL",
+      "attribute_9_actuel": "P5111000",
+      "bilan": "Passif",
+      "contrats": 40000,
+      "montant_eur": 40000000000.68,
+      "attribute_9_propose": "P5281100",
+      "libelle_propose": "Dépôts à terme / plans épargne",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "P5281100",
+          "gl_account_code": "P5281100",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5281100",
+          "gl_account_code": "P5281100",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = P5281100"
+    },
+    {
+      "produit": "LOANDEPO",
+      "contract_type": "MKTFBORROAUT",
+      "attribute_9_actuel": "P5111000",
+      "bilan": "Passif",
+      "contrats": 1000,
+      "montant_eur": 5999999999.9,
+      "attribute_9_propose": "P5131000",
+      "libelle_propose": "Emprunts marché / groupe",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "P5131000",
+          "gl_account_code": "A5837100",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5131000",
+          "gl_account_code": "P5137000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5131000",
+          "gl_account_code": "P5131000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = P5131000"
+    },
+    {
+      "produit": "LOANDEPO",
+      "contract_type": "LOANTRADFINA",
+      "attribute_9_actuel": "P5111000",
+      "bilan": "Actif",
+      "contrats": 5000,
+      "montant_eur": 11999999999.87,
+      "attribute_9_propose": "A5231100",
+      "libelle_propose": "Crédits financement commercial",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "A5231100",
+          "gl_account_code": "A5217100",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A5231100",
+          "gl_account_code": "A5237100",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A5231100",
+          "gl_account_code": "A5231100",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5231100"
+    },
+    {
+      "produit": "ACCOUNT",
+      "contract_type": "LOANOVERDRAF",
+      "attribute_9_actuel": "P5211000",
+      "bilan": "Actif",
+      "contrats": 20000,
+      "montant_eur": 38000000000.13,
+      "attribute_9_propose": "A5231100",
+      "libelle_propose": "Découverts / crédits",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "A5231100",
+          "gl_account_code": "A5231100",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5217000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5211000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5231100"
+    },
+    {
+      "produit": "ACCOUNT",
+      "contract_type": "MKTFACCTLORO",
+      "attribute_9_actuel": "P5211000",
+      "bilan": "Passif",
+      "contrats": 1000,
+      "montant_eur": 14000000000.1,
+      "attribute_9_propose": "P5131000",
+      "libelle_propose": "Emprunts Loro / marché",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5217000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5211000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = P5131000"
+    },
+    {
+      "produit": "ACCOUNT",
+      "contract_type": "DEPOSIGHTAUT",
+      "attribute_9_actuel": "P5211000",
+      "bilan": "Passif",
+      "contrats": 40000,
+      "montant_eur": 49999999999.54,
+      "attribute_9_propose": "P5211000",
+      "libelle_propose": "Dépôts à vue",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5217000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5211000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5217000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P5211000",
+          "gl_account_code": "P5211000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "OK"
+    },
+    {
+      "produit": "SECURITY_POSITIONS",
+      "contract_type": "B/L",
+      "attribute_9_actuel": "A6311000",
+      "bilan": "Actif",
+      "contrats": 8000,
+      "montant_eur": 60000000000.12,
+      "attribute_9_propose": "A6311000",
+      "libelle_propose": "Obligations détenues",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6317000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6317000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "OK"
+    },
+    {
+      "produit": "SECURITY_POSITIONS",
+      "contract_type": "B/S",
+      "attribute_9_actuel": "A6311000",
+      "bilan": "Passif",
+      "contrats": 500,
+      "montant_eur": 34999999999.91,
+      "attribute_9_propose": "P6321000",
+      "libelle_propose": "Obligations émises (passif)",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "P6321000",
+          "gl_account_code": "P6327000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "P6321000",
+          "gl_account_code": "P6321000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6317000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = P6321000"
+    },
+    {
+      "produit": "SECURITY_POSITIONS",
+      "contract_type": "E/L",
+      "attribute_9_actuel": "A6311000",
+      "bilan": "Actif",
+      "contrats": 3000,
+      "montant_eur": 34999999999.9,
+      "attribute_9_propose": "A6321000",
+      "libelle_propose": "Actions / participations",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "A6321000",
+          "gl_account_code": "A6327000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6321000",
+          "gl_account_code": "A6321000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6317000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A6321000"
+    },
+    {
+      "produit": "SECURITY_POSITIONS",
+      "contract_type": "F/L",
+      "attribute_9_actuel": "A6311000",
+      "bilan": "Actif",
+      "contrats": 2000,
+      "montant_eur": 24999999999.9,
+      "attribute_9_propose": "A1311000",
+      "libelle_propose": "Parts de fonds",
+      "mapping_92375_propose": [
+        {
+          "dimension_1_attribute_9": "A1311000",
+          "gl_account_code": "A1311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6317000",
+          "gl_amount_type": "INTERETS",
+          "gaap_code": "CASA_PCEC"
+        },
+        {
+          "dimension_1_attribute_9": "A6311000",
+          "gl_account_code": "A6311000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A1311000"
+    },
+    {
+      "produit": "REPO",
+      "contract_type": "R",
+      "attribute_9_actuel": "P5151000",
+      "bilan": "Passif",
+      "contrats": 5000,
+      "montant_eur": 25000000000.07,
+      "attribute_9_propose": "P9411000",
+      "libelle_propose": "Repos / pensions livrées",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [
+        {
+          "dimension_1_attribute_9": "P5151000",
+          "gl_account_code": "P5151000",
+          "gl_amount_type": "PRINCIPAL_BILAN",
+          "gaap_code": "CASA_PCEC"
+        }
+      ],
+      "action_contrat": "Mettre ATTRIBUTE_9 = P9411000"
+    },
+    {
+      "produit": "SWAP",
+      "contract_type": "IRS",
+      "attribute_9_actuel": null,
+      "bilan": "Hors bilan",
+      "contrats": 8000,
+      "montant_eur": 0,
+      "attribute_9_propose": "A5100100",
+      "libelle_propose": "Swaps taux (actif hors bilan)",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5100100"
+    },
+    {
+      "produit": "OPTIONS",
+      "contract_type": "OPTION",
+      "attribute_9_actuel": null,
+      "bilan": "Hors bilan",
+      "contrats": 1000,
+      "montant_eur": 0,
+      "attribute_9_propose": "A5100100",
+      "libelle_propose": "Options (hors bilan)",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5100100"
+    },
+    {
+      "produit": "FUTURE",
+      "contract_type": "FUTURE",
+      "attribute_9_actuel": null,
+      "bilan": "Hors bilan",
+      "contrats": 3000,
+      "montant_eur": 0,
+      "attribute_9_propose": "A5100100",
+      "libelle_propose": "Futures (hors bilan)",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5100100"
+    },
+    {
+      "produit": "FOREX",
+      "contract_type": "DERIFXFORWRD",
+      "attribute_9_actuel": null,
+      "bilan": "Hors bilan",
+      "contrats": 2500,
+      "montant_eur": 0,
+      "attribute_9_propose": "A5100100",
+      "libelle_propose": "Change à terme",
+      "mapping_92375_propose": [],
+      "mapping_92375_actuel": [],
+      "action_contrat": "Mettre ATTRIBUTE_9 = A5100100"
+    }
+  ]
+}

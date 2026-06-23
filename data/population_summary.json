@@ -1,0 +1,138 @@
+{
+  "context_id": 92382,
+  "book_code": "MM_DB1",
+  "reporting_date": "2024-06-30",
+  "target_contracts": 140000,
+  "actual_contracts": 140000,
+  "target_assets_eur": 170000000000,
+  "actual_assets_eur": 170000000000.00003,
+  "target_liabilities_eur": 170000000000,
+  "actual_liabilities_eur": 170000000000.00037,
+  "securities_count": 13700,
+  "import_source": "DB_IMPORT",
+  "products": [
+    {
+      "product": "deposits_matured",
+      "category": "liability",
+      "target_count": 40000,
+      "target_notional_eur": 40000000000.0,
+      "actual_notional_eur": 40000000000.00021
+    },
+    {
+      "product": "deposits_live",
+      "category": "liability",
+      "target_count": 40000,
+      "target_notional_eur": 50000000000.0,
+      "actual_notional_eur": 50000000000.000114
+    },
+    {
+      "product": "loans_matured",
+      "category": "asset",
+      "target_count": 5000,
+      "target_notional_eur": 12000000000.0,
+      "actual_notional_eur": 12000000000.000021
+    },
+    {
+      "product": "loans_live",
+      "category": "asset",
+      "target_count": 20000,
+      "target_notional_eur": 38000000000.0,
+      "actual_notional_eur": 37999999999.99997
+    },
+    {
+      "product": "borrowings_matured",
+      "category": "liability",
+      "target_count": 1000,
+      "target_notional_eur": 6000000000.0,
+      "actual_notional_eur": 5999999999.999994
+    },
+    {
+      "product": "borrowings_live",
+      "category": "liability",
+      "target_count": 1000,
+      "target_notional_eur": 14000000000.0,
+      "actual_notional_eur": 14000000000.0
+    },
+    {
+      "product": "bonds",
+      "category": "asset",
+      "target_count": 8000,
+      "target_notional_eur": 60000000000.0,
+      "actual_notional_eur": 60000000000.00004
+    },
+    {
+      "product": "equities",
+      "category": "asset",
+      "target_count": 3000,
+      "target_notional_eur": 35000000000.0,
+      "actual_notional_eur": 35000000000.00001
+    },
+    {
+      "product": "funds",
+      "category": "asset",
+      "target_count": 2000,
+      "target_notional_eur": 25000000000.0,
+      "actual_notional_eur": 24999999999.99999
+    },
+    {
+      "product": "bond_issues",
+      "category": "liability",
+      "target_count": 500,
+      "target_notional_eur": 35000000000.0,
+      "actual_notional_eur": 35000000000.0
+    },
+    {
+      "product": "repos",
+      "category": "liability",
+      "target_count": 5000,
+      "target_notional_eur": 25000000000.0,
+      "actual_notional_eur": 25000000000.000042
+    },
+    {
+      "product": "index_securities",
+      "category": "asset",
+      "target_count": 200,
+      "target_notional_eur": 0,
+      "actual_notional_eur": 0.0
+    },
+    {
+      "product": "options",
+      "category": "derivative",
+      "target_count": 1000,
+      "target_notional_eur": 2000000000.0,
+      "actual_notional_eur": 2000000000.0000021
+    },
+    {
+      "product": "swaps",
+      "category": "derivative",
+      "target_count": 8000,
+      "target_notional_eur": 30000000000.0,
+      "actual_notional_eur": 30000000000.000084
+    },
+    {
+      "product": "futures",
+      "category": "derivative",
+      "target_count": 3000,
+      "target_notional_eur": 10000000000.0,
+      "actual_notional_eur": 9999999999.999992
+    },
+    {
+      "product": "forex",
+      "category": "derivative",
+      "target_count": 2500,
+      "target_notional_eur": 5000000000.0,
+      "actual_notional_eur": 5000000000.0
+    }
+  ],
+  "table_row_counts": {
+    "SECURITY": 13700,
+    "SECURITY_POSITIONS": 13500,
+    "LOANDEPO": 46000,
+    "ACCOUNT": 61000,
+    "REPO": 5000,
+    "OPTIONS": 1000,
+    "SWAP": 8000,
+    "FUTURE": 3000,
+    "FOREX": 2500
+  }
+}

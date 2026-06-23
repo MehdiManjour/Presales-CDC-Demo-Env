@@ -1,0 +1,20 @@
+{
+  "context_id": 92382,
+  "book_code": "MM_DB1",
+  "import_source": "DB_IMPORT",
+  "reporting_date": "2024-06-30",
+  "forex_rows": 2500,
+  "product": {
+    "product": "forex",
+    "category": "derivative",
+    "target_count": 2500,
+    "target_notional_eur": 5000000000.0,
+    "actual_notional_eur": 5000000000.000001
+  },
+  "files": {
+    "FOREX": {
+      "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FOREX.csv",
+      "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FOREX.xml"
+    }
+  }
+}

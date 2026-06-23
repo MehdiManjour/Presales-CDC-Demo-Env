@@ -1,0 +1,22 @@
+[
+  {
+    "table": "LOANDEPO",
+    "inserted": 46000,
+    "total": 46000,
+    "errors": []
+  },
+  {
+    "table": "ACCOUNT",
+    "inserted": 61000,
+    "total": 61000,
+    "errors": []
+  },
+  {
+    "table": "LOANDEPO",
+    "verified_cdc_rows": 46000
+  },
+  {
+    "table": "ACCOUNT",
+    "verified_cdc_rows": 61000
+  }
+]

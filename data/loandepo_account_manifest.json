@@ -1,0 +1,57 @@
+{
+  "context_id": 92382,
+  "book_code": "MM_DB1",
+  "import_source": "DB_IMPORT",
+  "reporting_date": "2024-06-30",
+  "split": false,
+  "loandepo_rows": 46000,
+  "account_rows": 61000,
+  "products": [
+    {
+      "product": "deposits_matured",
+      "target_count": 40000,
+      "target_notional_eur": 40000000000.0,
+      "actual_notional_eur": 40000000000.00021
+    },
+    {
+      "product": "deposits_live",
+      "target_count": 40000,
+      "target_notional_eur": 50000000000.0,
+      "actual_notional_eur": 50000000000.000114
+    },
+    {
+      "product": "loans_matured",
+      "target_count": 5000,
+      "target_notional_eur": 12000000000.0,
+      "actual_notional_eur": 12000000000.000021
+    },
+    {
+      "product": "loans_live",
+      "target_count": 20000,
+      "target_notional_eur": 38000000000.0,
+      "actual_notional_eur": 37999999999.99997
+    },
+    {
+      "product": "borrowings_matured",
+      "target_count": 1000,
+      "target_notional_eur": 6000000000.0,
+      "actual_notional_eur": 5999999999.999994
+    },
+    {
+      "product": "borrowings_live",
+      "target_count": 1000,
+      "target_notional_eur": 14000000000.0,
+      "actual_notional_eur": 14000000000.0
+    }
+  ],
+  "files": {
+    "LOANDEPO": {
+      "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\LOANDEPO.csv",
+      "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\LOANDEPO.xml"
+    },
+    "ACCOUNT": {
+      "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\ACCOUNT.csv",
+      "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\ACCOUNT.xml"
+    }
+  }
+}

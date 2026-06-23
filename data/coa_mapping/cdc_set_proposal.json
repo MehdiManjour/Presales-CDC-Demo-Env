@@ -1,0 +1,311 @@
+{
+  "account_set": {
+    "partition_key": "S00000000141",
+    "account_set_id": 8657457196564999,
+    "account_set_name": "CDC_SET",
+    "description": "CDC balanced portfolio (140k contracts, MM_DB1 RD 2024-06-30)",
+    "reference": "Modelled on Cortex set (account_set_name='Cortex')"
+  },
+  "account_set_items": [
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "ACTIONS"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "AUTRES CREDITS - Mat"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "AUTRES DERIVES"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "DECOUVERTS"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "DEPOTS A VUE"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "EMPRUNT INTERBANCAIRES CT NCOLLAT"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "EMPRUNT INTERBANCAIRES MLT COLLAT"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "FX"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "LIVRETS-ECH"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "LORI INTERBANCAIRES-P"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "OPCVM"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "REPO SUR TITRES SENIOR"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "SWAP"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "TITRES SENIORS"
+    },
+    {
+      "partition_key": "S00000000141",
+      "account_set_id": 8657457196564999,
+      "coa_node_name": "VENTES A DECOUVERT"
+    }
+  ],
+  "account_contract_def": {
+    "reused_from_cortex": [
+      {
+        "coa_account_name": "DEPOTS A VUE",
+        "run_order": 132,
+        "sql_expression": "account.account_type = 'DEPOSIGHTAUT' and balance <=0",
+        "cdc_products": "ACCOUNT / DEPOSIGHTAUT"
+      },
+      {
+        "coa_account_name": "DECOUVERTS",
+        "run_order": 12,
+        "sql_expression": "account.account_type = 'LOANOVERDRAF' and (dim9 in ('B1', 'B2') or dim9 is null) and (import_source != 'PNU')",
+        "cdc_products": "ACCOUNT / LOANOVERDRAF"
+      },
+      {
+        "coa_account_name": "LORI INTERBANCAIRES-P",
+        "run_order": 167,
+        "sql_expression": "account.account_type in ('MKTFACCTLORO','IGRPOFIAUTRE','IGRPDEPORESV','IGRPDEPOTLCR')",
+        "cdc_products": "ACCOUNT / MKTFACCTLORO",
+        "note": "COA_NODE chart has LORI INTERBANCAIRES-P (not LORI INTERBANCAIRES). Prod maps MKTFACCTLORO here."
+      },
+      {
+        "coa_account_name": "LIVRETS-ECH",
+        "run_order": 146.5,
+        "sql_expression": "contract_type IN ('DEPOREMUNECH','DEPOLIVREORD','DEPOLIVREJEU','DEPOLIVRETLA','DEPOCOMPTCEL','DEPOLIVRELDD','DEPOLIVRELEP','DEPOPLANSPEL','DEPOPLANSPEP')",
+        "cdc_products": "LOANDEPO / DEPOPLANSPEL"
+      },
+      {
+        "coa_account_name": "AUTRES CREDITS - Mat",
+        "run_order": 10,
+        "sql_expression": "contract_type IN ('LOANSEMPLOYE','LOANPERSONAL','LOANCONSAUTO','LOANREFINANC','LOANEQUIPMNT','LOANBAILMOBL','LOANEXPFINAN','LOANCASHCRED','LOANAGRICOLE','LOANPGEGARAN','LOANTRADFINA','LOANOTHERCUS','LOANSTANDBYC','LOANCARDDEFE','LOANAFFACTUR','LOANESCOMPTE','LOANOPELEASE','LOANREVOLVIN','LOANCONSFACI','TRSYPRETSPPR','LOANHOMEPPEL') and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+        "cdc_products": "LOANDEPO / LOANTRADFINA"
+      },
+      {
+        "coa_account_name": "EMPRUNT INTERBANCAIRES CT NCOLLAT",
+        "run_order": 173,
+        "sql_expression": "contract_type = 'MKTFBORROAUT' and nvl(dim4,'n/a') <> '01' and (maturity_date-value_date) <370",
+        "cdc_products": "LOANDEPO / MKTFBORROAUT (dim4 null → CT NCOLLAT)"
+      },
+      {
+        "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT",
+        "run_order": 215,
+        "sql_expression": "contract_type = 'MKTFBORROAUT' and dim4 = '01' and (maturity_date-value_date) >=370",
+        "cdc_products": "LOANDEPO / MKTFBORROAUT (if dim4=01 and MLT)"
+      },
+      {
+        "coa_account_name": "TITRES SENIORS",
+        "run_order": 101,
+        "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 IN ('BONDSNPREF','BONDSUNSEC') and security_positions.dim2 = '99999' and security_positions.long_short = 'L'",
+        "cdc_products": "SECURITY_POSITIONS / B long",
+        "note": "Add long_short='L' to avoid matching short bond positions"
+      },
+      {
+        "coa_account_name": "REPO SUR TITRES SENIOR",
+        "run_order": 150,
+        "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'BONDSUNSEC'",
+        "cdc_products": "REPO / SECUREPOREPO"
+      },
+      {
+        "coa_account_name": "SWAP",
+        "run_order": 269,
+        "sql_expression": "contract_type in ('DERIRATESWAP','DERICCSWAPFX','DERISWAPEQIN')",
+        "cdc_products": "SWAP / IRS (swap_type=DERIRATESWAP)"
+      },
+      {
+        "coa_account_name": "FX",
+        "run_order": 270,
+        "sql_expression": "contract_type = 'DERIFXFORWRD'",
+        "cdc_products": "FOREX / DERIFXFORWRD"
+      }
+    ],
+    "new_cdc_rules": [
+      {
+        "coa_account_name": "ACTIONS",
+        "run_order": 900.1,
+        "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.long_short = 'L' and equity.security_family = 'E' and security_positions.dim2 = '99999'",
+        "cdc_products": "SECURITY_POSITIONS / E long (CDC uses BONDSUNSEC on dim1)",
+        "reason": "Cortex rule needs equity.dim1='SHAREACTIO'; CDC positions use bond dim1 only"
+      },
+      {
+        "coa_account_name": "OPCVM",
+        "run_order": 900.2,
+        "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.long_short = 'L' and equity.security_family = 'F'",
+        "cdc_products": "SECURITY_POSITIONS / F long",
+        "reason": "Cortex rule needs equity.dim1 IN OPCVM*; CDC has BONDSUNSEC on position dim1"
+      },
+      {
+        "coa_account_name": "VENTES A DECOUVERT",
+        "run_order": 900.3,
+        "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.long_short = 'S' and bond.security_family = 'B'",
+        "cdc_products": "SECURITY_POSITIONS / B short",
+        "reason": "CDC short bonds use SECUDETENUES not SECUSHORTSAL"
+      },
+      {
+        "coa_account_name": "AUTRES DERIVES",
+        "run_order": 900.4,
+        "sql_expression": "contract_type = 'OPTION' and options.underlying_family = 'E'",
+        "cdc_products": "OPTIONS / equity options (UNDERLYING_FAMILY=E, sous-jacent SECURITY_FAMILY=E)",
+        "reason": "Options sur sous-jacents equity (ex-indices CDC_IDX_* migrés I->E)"
+      },
+      {
+        "coa_account_name": "AUTRES DERIVES",
+        "run_order": 900.5,
+        "sql_expression": "contract_type = 'FUTURE' and future.underlying_family = 'E'",
+        "cdc_products": "FUTURE / equity futures (UNDERLYING_FAMILY=E)",
+        "reason": "Futures sur sous-jacents equity (ex-indices CDC_IDX_* migrés I->E)"
+      },
+      {
+        "coa_account_name": "SWAP",
+        "run_order": 900.6,
+        "sql_expression": "contract_type = 'IRS' and swap.swap_type = 'DERIRATESWAP'",
+        "cdc_products": "SWAP / IRS (contract_type=IRS in CDC)",
+        "reason": "CDC SWAP rows have contract_type='IRS' not DERIRATESWAP"
+      }
+    ],
+    "note": "ACCOUNT_CONTRACT_DEF is global (not linked to ACCOUNT_SET_ID). CDC_SET perimeter is enforced via ACCOUNT_SET_ITEM COA nodes + ACCOUNT_CONTRACT explicit rows."
+  },
+  "account_contract_summary": {
+    "total_rows": 140200,
+    "by_table_and_coa": [
+      {
+        "table_name": "ACCOUNT",
+        "coa_account_name": "DECOUVERTS",
+        "count": 20000
+      },
+      {
+        "table_name": "ACCOUNT",
+        "coa_account_name": "DEPOTS A VUE",
+        "count": 40000
+      },
+      {
+        "table_name": "ACCOUNT",
+        "coa_account_name": "LORI INTERBANCAIRES-P",
+        "count": 1000
+      },
+      {
+        "table_name": "FOREX",
+        "coa_account_name": "FX",
+        "count": 2500
+      },
+      {
+        "table_name": "FUTURE",
+        "coa_account_name": "AUTRES DERIVES",
+        "count": 3000
+      },
+      {
+        "table_name": "LOANDEPO",
+        "coa_account_name": "AUTRES CREDITS - Mat",
+        "count": 5000
+      },
+      {
+        "table_name": "LOANDEPO",
+        "coa_account_name": "EMPRUNT INTERBANCAIRES CT NCOLLAT",
+        "count": 1000
+      },
+      {
+        "table_name": "LOANDEPO",
+        "coa_account_name": "LIVRETS-ECH",
+        "count": 40000
+      },
+      {
+        "table_name": "OPTIONS",
+        "coa_account_name": "AUTRES DERIVES",
+        "count": 1000
+      },
+      {
+        "table_name": "REPO",
+        "coa_account_name": "REPO SUR TITRES SENIOR",
+        "count": 5000
+      },
+      {
+        "table_name": "SECURITY",
+        "coa_account_name": "ACTIONS",
+        "count": 200
+      },
+      {
+        "table_name": "SECURITY_POSITIONS",
+        "coa_account_name": "ACTIONS",
+        "count": 3000
+      },
+      {
+        "table_name": "SECURITY_POSITIONS",
+        "coa_account_name": "OPCVM",
+        "count": 2000
+      },
+      {
+        "table_name": "SECURITY_POSITIONS",
+        "coa_account_name": "TITRES SENIORS",
+        "count": 8000
+      },
+      {
+        "table_name": "SECURITY_POSITIONS",
+        "coa_account_name": "VENTES A DECOUVERT",
+        "count": 500
+      },
+      {
+        "table_name": "SWAP",
+        "coa_account_name": "SWAP",
+        "count": 8000
+      }
+    ]
+  },
+  "index_mapping": [
+    {
+      "product": "Equity underlyings (ex-index)",
+      "table_name": "SECURITY",
+      "filter": "security_family='E' AND CDC_IDX_*",
+      "count": 200,
+      "coa_account_name": "ACTIONS"
+    },
+    {
+      "product": "Equity options",
+      "table_name": "OPTIONS",
+      "filter": "underlying_family='E'",
+      "count": 1000,
+      "coa_account_name": "AUTRES DERIVES"
+    },
+    {
+      "product": "Equity futures",
+      "table_name": "FUTURE",
+      "filter": "underlying_family='E'",
+      "count": 3000,
+      "coa_account_name": "AUTRES DERIVES"
+    }
+  ]
+}

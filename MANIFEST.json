@@ -1,0 +1,25 @@
+{
+  "repository": "Presales-CDC-Demo-Env",
+  "source_directory": "cdc-contract-db",
+  "collected_at": "2026-06-15",
+  "context_id": 92382,
+  "book_code": "MM_DB1",
+  "file_counts": {
+    "total_files": 170,
+    "python_scripts": 116,
+    "data_files": 47
+  },
+  "key_deliverables": [
+    "data/population_summary.json",
+    "data/coa_mapping/cdc_set_proposal.json",
+    "data/coa_mapping/cdc_account_contract_all.csv",
+    "data/coa_mapping/CDC_SET_configuration_load_v4.xlsx",
+    "docs/RUNBOOK.md",
+    "docs/SCRIPTS.md",
+    "docs/ENVIRONMENT.md"
+  ],
+  "notes": [
+    "Scripts pointent par défaut vers C:\\Tools\\rfo-mcp-0.6\\config.json",
+    "Git non initialisé automatiquement sur la machine source (git absent du PATH)"
+  ]
+}

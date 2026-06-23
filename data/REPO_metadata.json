@@ -1,0 +1,3122 @@
+{
+  "table_name": "REPO",
+  "context_id": 92382,
+  "book_code": "MM_DB1",
+  "columns": [
+    {
+      "column_name": "PARTITION_KEY",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "N",
+      "column_id": 1,
+      "description": "Identifier of the Oracle partition storing the current row.",
+      "default_value": "SYS_CONTEXT('RAY_RCO_SI','PARTITION_KEY_RD')"
+    },
+    {
+      "column_name": "CONTRACT_REFERENCE",
+      "data_type": "VARCHAR2(101)",
+      "nullable": "N",
+      "column_id": 2,
+      "description": "Unique code that identifies the contract",
+      "default_value": null
+    },
+    {
+      "column_name": "REPO_TYPE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 3,
+      "description": "Type of repo transaction\n'R' for repos\n'RR' for reverse rep\n\nWarning:\nIn Fermat 4.1 and previous versions, this field contained the Contract_type information.\nThis information is now stored in the field contract_type.\nA trigger populates the contract_type and the repo_type fields.",
+      "default_value": null
+    },
+    {
+      "column_name": "CONTRACT_DESC",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 4,
+      "description": "Free format description of the contract",
+      "default_value": null
+    },
+    {
+      "column_name": "BOOK_CODE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 5,
+      "description": "Identifier of the booking unit to which the transaction is linked.\nThe deal_book is used at any level of consolidation to include a set of transactions in the scope of a calculation.\nExternal link: DEAL_BOOK Table",
+      "default_value": null
+    },
+    {
+      "column_name": "COUNTERPARTY_CODE",
+      "data_type": "VARCHAR2(50)",
+      "nullable": "Y",
+      "column_id": 6,
+      "description": "Identifier of the Counterparty (Entity Code) on which the bank is at risk.\nIn the context of Basel II, it is used to derive the credit rating (internal and/or external), incorporation country, customer type (sovereign, bank, etc...) and financials to check SME threshold.\n\nExample:\nIn general case, counterparty_code indicates the entity_code of this counterparty.\n\nIn case of a service to a securitization SPE:  the securitzation program reference is also needed (field: securitization_ref)",
+      "default_value": null
+    },
+    {
+      "column_name": "TRADE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 7,
+      "description": "Date of signature of the transaction",
+      "default_value": null
+    },
+    {
+      "column_name": "VALUE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 8,
+      "description": "Date of inforcement of the transaction. The user needs to set a business day for value date and maturity date for REPO in order to have no flow generated at not-business day",
+      "default_value": null
+    },
+    {
+      "column_name": "MATURITY_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 9,
+      "description": "Maturity Date of the contrat. The user needs to set a business day for value date and maturity date for REPO in order to have no flow generated at not-business day. Not required for open repo.",
+      "default_value": null
+    },
+    {
+      "column_name": "SECURITY_REFERENCE",
+      "data_type": "VARCHAR2(101)",
+      "nullable": "Y",
+      "column_id": 10,
+      "description": "Refence of the security on the security leg",
+      "default_value": null
+    },
+    {
+      "column_name": "SECURITY_NOMINAL",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 11,
+      "description": "Nominal of security leg. Mandatory if no security_market_value has been input.\nIf the repo is based on a repo portfolio, both security_nominal and securities_market_value can be empty, if REPO_PORTFOLIO.security_market_value has been populated for each security of the portfolio.\nFor LR, it is mandatory when security reference is used; it is could be empty when a repo portfolio is used.",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_NOMINAL",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 12,
+      "description": "Nominal of the Cash Leg",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_CURRENCY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 13,
+      "description": "Currency of the cash leg",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_INTEREST_RATE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 14,
+      "description": "Interest Rate of the cash leg",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_ACCRUAL_BASIS",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 15,
+      "description": "A method that reflects the interest accrual basis to determine the number of days between two interest calculation dates.\nPossible values:\n- 1: Actual/365. The accrual factor is the actual number of accrued days divided by 365. Used to express rates within the application.\n- 2: Actual/360. The accrual factor is the actual number of accrued days divided by 360. Used in the money markets, and to calculate the accrued interest of bonds and swaps.\n- 3: 30E/360. Also known as 30/360 European. It is a simpler version of 30/360: if the first date or the last date of an accrual period is on the 31st of a month, then the date is set to the 30th. The accrual factor is then simply the number of accrued days divided by 360.\n- 4: Actual/Actual. If the period is less than one year, then the accrual factor is equal to the actual number of days between two dates divided by the number of days in the period from end date - 1 year to the end date (either 365 or 366). If the period is greater than one year, then the accrual factor is equal to the number of whole years plus the accrual of a stub period calculated as previously described. \n- 5: 30/360.  The system considers that there are 30 days per month and 360 days per year. However, if the first date of an accrual period is not the 30th or 31st, and the last date of the period is the 31st of the month, then that month is considered to have 31 days.  The accrual factor is then the number of accrued days divided by 360.\n- B: 30A/360. internal basis used for retail banking products, where the system applies the 30/360 rule, then proceeds as follows:\n(a) If the beginning of the period is February, 28th (or 29th), and the end of the period is occurring on a day greater than, or equal to the 30th, then the beginning of the period is considered as a 30th.\n(b) If the end of the period is February, 28th (or 29th) and the beginning is the 30th, then the end of the period is considered as a 30th.",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_NOMINAL_PLUS_ACCRUALS",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 16,
+      "description": "Nominal Plus Accruals of the cash leg",
+      "default_value": null
+    },
+    {
+      "column_name": "SECURITIES_MARKET_VALUE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 17,
+      "description": "Market value of the security on the security leg",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_1",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 18,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_2",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 19,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_3",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 20,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_4",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 21,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_5",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 22,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_6",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 23,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_7",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 24,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_8",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 25,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_9",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 26,
+      "description": "Free Attribute expressed as a String",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_10",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 27,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_11",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 28,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_12",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 29,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_13",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 30,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_14",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 31,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_15",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 32,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_16",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 33,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_17",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 34,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_18",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 35,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_19",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 36,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "ATTRIBUTE_20",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 37,
+      "description": "Free Attribute expressed as a String.",
+      "default_value": null
+    },
+    {
+      "column_name": "AMOUNT_1",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 38,
+      "description": "Free Attribute expressed as an Amount",
+      "default_value": null
+    },
+    {
+      "column_name": "AMOUNT_2",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 39,
+      "description": "Free Attribute expressed as an Amount",
+      "default_value": null
+    },
+    {
+      "column_name": "DEAL_STATUS",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 40,
+      "description": "Indicates the deal status of the deal:\n-\tSM: Manual simulated deal\n-\tA: Adjusted deal",
+      "default_value": null
+    },
+    {
+      "column_name": "LGD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 41,
+      "description": "Long Run Loss Given Default (Expressed in decimal) of the contract, as defined by basel II, in case no credit risk mitigation applies. It represents the estimated proportion of the exposure at Default that is lost following the default of the counterparty and the recovery process. It can be populated if the bank has implemented a model outside of the application and intend to populate the datamart with this element pre-computed. In the general case, this element is left empty (Null) and assessed internally in the application.\nThis field will be ignored if the item is processed by the RiskAuthority engine using the standardized or FIRB approach.\n\n\nExample:\n(0,3 for 30%)",
+      "default_value": null
+    },
+    {
+      "column_name": "DELETED",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 42,
+      "description": "Identifies whether the transaction is to be deleted (T True, F False), If True the deal will not be included in the RiskAuthority Credit Risk process",
+      "default_value": null
+    },
+    {
+      "column_name": "FUNDING_CCY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 43,
+      "description": "Currency in which the transaction is funded. Used by RiskAuthority engine under standardized approach to check whether the exposure is denominated and funded in the domestic currency of the country of the counterparty. This field impacts the RW calculated for exposures towards Sovereigns and Banks. Many regulations allow for preferential risk weights to be assigned to claims denominated and funded in domestic currency. One of the conditions for enabling such treatment is that this field is populated.\nWhen left empty (Null) this element will be derived from the dealbook",
+      "default_value": null
+    },
+    {
+      "column_name": "DISCOUNT_RATE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 44,
+      "description": "Obsolete.",
+      "default_value": null
+    },
+    {
+      "column_name": "IMPORT_CF",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 45,
+      "description": "For Fermat ALM (obsolete) purpose, if the user wishes to import his own cash flows (external link to FDW_CASH_FLOW)\nValues are:\n- A  if all the cash flows are provided\n- P  if only principal flows are provided\n- I  if  principal and interest flows are provided\n- C  if  principal and compensation flows are provided\n- S  if only compensation flows are provided",
+      "default_value": null
+    },
+    {
+      "column_name": "DEFAULT_ENTITY_CONTAGION",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 46,
+      "description": "The purpose of this field is to determine whether the exposure is performing or defaulted, under Basel II definition (defaulted = past due > 90 days). This is done by looking at\n- the performing_status of the exposure (on_off_balance.performing_status)\n- the performing_status of the customer (entity.default_flag)\n- the bis_past_due_mapping table\nWhen the flag is set to F (false), mapping is done using the performing_status of the exposure, regardless of the performing status of the customer.\nWhen the flag is set to T (True), the contagion principle is applied and the system checks at both customer and exposure level\nRefer to product documentation for more details\nWhen left blank, default value will be 'F'.\nUsed for Past due more than 90 days mapping:\n-T- (true): if the counterparty is defaulted (ENTITY.DEFAULT_FLAG), for every deal linked to this counterparty, look BIS_PAST_DUE_MAPPING, column contagion rule to decide wether or not deal is past due more than 90 days thanks to deal performing status\n-F- (false): for this deal, look BIS_PAST_DUE_MAPPING table, column RiskAuthority Credit Risk past due to decide wether or not deal is past due more than 90 days thanks to deal performing status\n\nPossible values:\n'T','F'",
+      "default_value": null
+    },
+    {
+      "column_name": "PRODUCT_GL_CRITERIA",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 47,
+      "description": "Product Gl Criteria involved in accountancy reconciliation post-calculation",
+      "default_value": null
+    },
+    {
+      "column_name": "ZERO_HAIRCUT_ELIGIBLE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 48,
+      "description": "Flag that indicates whether the repo is eligible for zero haircut. Set this flag based on operational conditions on the repo (for example, margin calls).\n\t\t\t\tPossible values:\n\t\t\t\tT: The repo is eligible for zero haircut\n\t\t\t\tF: The repo is not eligible for zero haircut",
+      "default_value": null
+    },
+    {
+      "column_name": "FAMILY",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 49,
+      "description": "Family. Free analysis axis.\nExternal link: FAMILY table",
+      "default_value": null
+    },
+    {
+      "column_name": "CALC_DAY_CONVENTION",
+      "data_type": "NUMBER(2)",
+      "nullable": "Y",
+      "column_id": 50,
+      "description": "Business day convention for interest calculation dates:\n1.no date adjustment (default value),\n2.next good business day,\n3.previous good business day,\n4.modified following business day,\n5.end of month - no adjustment,\n6.end of month - next good business day,\n7.end of month - previous good business day.",
+      "default_value": null
+    },
+    {
+      "column_name": "RATE_TYPE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 51,
+      "description": "Obsolete.",
+      "default_value": null
+    },
+    {
+      "column_name": "MARKET_SPREAD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 52,
+      "description": "Market Spread of the repo cash leg,   used for Basel II market risk",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_INITIAL_YIELD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 53,
+      "description": "It is the effective interest rate of the cash leg. It is calculated all fee included.",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_YIELD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 54,
+      "description": "Cash Yield. Yield of the repo cash leg, used for Basel II market risk",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_FAIR_VALUE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 55,
+      "description": "Fair value of the cash leg (expressed in the contract currency) calculated using the discount curve indicated in contract discount_rate\nFor assets, this amount must be positive.\nFor liabilities, the amount must be negative.\n- Importing Liabilities:\nIn the context of credit risk analysis, assets as well as liabilities can be involved in on-balance sheet netting.\nOtherwise, liabilities populated in the datamart will not generate any credit exposure\nIFRS and Fermat ALM (obsolete) calculation engines treat liabilities and assets in a similar way",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_AMORTIZED_COST",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 56,
+      "description": "Amortized cost of the cash leg calculated including fees as expressed in Fermat IAS (obsolete)39 regulation. Expressed in the currency of the contract",
+      "default_value": null
+    },
+    {
+      "column_name": "OWN_ESTIMATED_HAIRCUT",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 57,
+      "description": "Haircut (Hc) (expressed in decimal) representing the percentage by which the collateral allocable amount is reduced as a conservative approach to take into account the volatility of  the instrument pledged during the liquidation period (also called Holding period). It can be populated if the bank has implemented a model outside of the application and intends to populate the datamart with this pre-computed element. In the general case, this element is left empty (Null) and assessed internally in the application.\nThis field will only be used by the basel II calculation engine in standardized comprehensive approach with own estimates for haircuts, F-IRB with own estimates for haircuts, A-IRB approach",
+      "default_value": null
+    },
+    {
+      "column_name": "REMARGINING_FREQUENCY",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 58,
+      "description": "Frequency of margin call in number of days used to calculate the margin period.",
+      "default_value": null
+    },
+    {
+      "column_name": "HOLDING_PERIOD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 59,
+      "description": "Holding Period  (in days) applicable to adjust the value of the regulatory haircut configured in the BIS_Haircut Table in the place of the regulatory 5, 10 or 20 days minimum holding period.  It can be populated if the bank has implemented a model outside of the application and intend to populate the datamart with this element pre-computed. In the general case, this element is left empty (Null) and assessed internally in the application.",
+      "default_value": null
+    },
+    {
+      "column_name": "NETTING_AGREEMENT_REF",
+      "data_type": "VARCHAR2(40)",
+      "nullable": "Y",
+      "column_id": 60,
+      "description": "Reference of the repo-style netting agreement to consider, if any. If left empty (Null) the system will check during RiskAuthority Credit Risk calculation process if such a contract is applicable. Netting agreements are described in tables fdw_netting_agreement, fdw_netted_books, fdw_netted_entities, fdw_netted_contract_type",
+      "default_value": null
+    },
+    {
+      "column_name": "PERFORMING_STATUS",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 61,
+      "description": "The performing status filed is usually populated with the status corresponding to number of days past due, the level of provisioning.\nBy default: if null, status is safe.\n\n\nExample:\nFor instance, from Basel II point of view, different performing status will lead to safe or past due treatment.\n- Performing, mapped to Basel II safe status\n- NPL 30: past due days between 1 and 30 days, mapped to Basel II safe status\n- NPL 60: past due days between 31 and 60 days, mapped to Basel II safe status\n- NPL 90: past due days between 61 and 89 days, mapped to Basel II safe status\n- NPL: past due days over 90 days, mapped to Basel II past due status\n\n\nPossible values:\ntable functional_parameters when type=\"performing_status\"",
+      "default_value": null
+    },
+    {
+      "column_name": "RISK_COUNTRY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 62,
+      "description": "Risk country of the exposure. Used for credit risk concentration analysis, but not invoved in any calculation. In case this field is left empty (Null) the process uses the risk country of the counterparty",
+      "default_value": null
+    },
+    {
+      "column_name": "LGTE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 63,
+      "description": "Loss given transfer event\n(for transfer risk)",
+      "default_value": null
+    },
+    {
+      "column_name": "MATURITY_EFF",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 64,
+      "description": "Effective Maturity of the exposure. Defined by the Basel Committee as the average life of the item. When not populated, will be derived by the RiskAuthority engine. Refer to \"Basel II process results\" documentation for details about internal assessment",
+      "default_value": null
+    },
+    {
+      "column_name": "CONTRACT_TYPE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 65,
+      "description": "Type defined by the bank for the classification of contracts\nReserved Values: R, RR\n\nExample:\nRepo, Ptf_Repo\n\nPossible values:\nselect ct_code_user from contract_types where contract_category='REPO'",
+      "default_value": null
+    },
+    {
+      "column_name": "COLLATERAL_CONTRACT_TYPE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 66,
+      "description": "Contract Type of the collateral side of the repo.\nIf empty, RiskAuthority Credit Risk product of the collateral leg (Cash for Repo or Security for Reverse Repo) depends on\nthe Repo type (CASHCOL for Repo, a security collateral RiskAuthority Credit Risk product for Reverse Repo).\nThe security collateral RiskAuthority Credit Risk product is retrieved from the underlying security (when security reference is populated)",
+      "default_value": null
+    },
+    {
+      "column_name": "AMORTIZED_COST_NO_IAS",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 67,
+      "description": "Amortized cost of the cash leg calculated excluding fees. Expressed in the currency of the contract. Not to confuse with amortized_cost as defined in the Fermat IAS (obsolete)39 regulation",
+      "default_value": null
+    },
+    {
+      "column_name": "EXCLUDE_FROM_NETTING",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 68,
+      "description": "This flag (T/F, default F) indicates if this exposure is excluded from any netting agreement.\n\nPossible values:\n'T', 'F'",
+      "default_value": null
+    },
+    {
+      "column_name": "GL_STRATEGY_CODE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 69,
+      "description": "Code of the strategy assigning an EAD formula and a booking type for the transaction, depending on the GAAP",
+      "default_value": null
+    },
+    {
+      "column_name": "REVALUATION_FREQUENCY",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 70,
+      "description": "Revaluation frequency (in days) of the Collateral contract used to adapt the supervisory haircut values provided in the table BIS_HAIRCUTS and BIS_CURRENCY_HAIRCUT",
+      "default_value": null
+    },
+    {
+      "column_name": "RW_FLOOR_GENERIC_FLAG",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 71,
+      "description": "Synthetsizes all criteria that are not relevant in details in RiskFoundation datamart\nto determine if a rw floor can be applied",
+      "default_value": "'F'"
+    },
+    {
+      "column_name": "BEST_ESTIMATE_EL",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 72,
+      "description": "This field represents the Best Estimate Expected Loss used for defaulting assets in Basel II IRB method. Once the transaction is past due, the Best Estimate of Expected Loss (BEEL) measures the loss estimation knowing that the liquidation process is started. BEEL is substracted to the long run LGD to determine the Risk Weight applicable to the transaction.\nRWA = 12,5 (LGD - BEEL) x EAD\n\nExample:\nDetermination of BEEL should correspond to the percentage of provision calculated under Fermat IAS (obsolete) impairment rules for impaired assets.",
+      "default_value": null
+    },
+    {
+      "column_name": "SECURITIZATION_REF",
+      "data_type": "VARCHAR2(101)",
+      "nullable": "Y",
+      "column_id": 73,
+      "description": "Securitization program defining the services to the SPE of this deal",
+      "default_value": null
+    },
+    {
+      "column_name": "WATERFALL_SENIORITY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 74,
+      "description": "Waterfall Seniority in securitization program (used if securitization ref is filled)\n\nSUP: Super Senior: Subject to Basel II the super senior treatment and Most senior COREP reporting\nMOS: Most Senior: Subject to Basel II senior treatment and Most Senior COREP reporting\nSEN: Senior: Not to Used (Most Senior is the appropriate value)\nMEZ: Mezzanine: Subject to Basel II Mezzanine treatment and Mezzanine COREP Reporting\nEQT: Equity: Subject to Basel II Mezzanine treatment and First loss tranche COREP reporting\n\nPossible values:\ntable parameters when type_parameter='BIS' and type_parameter_2='WATERFALL_SENIORITY'",
+      "default_value": null
+    },
+    {
+      "column_name": "OPTIONAL_REPO",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 75,
+      "description": "Optional Repo\n\nPossible values:\n'T','F'",
+      "default_value": "'F'"
+    },
+    {
+      "column_name": "LGD_RATING",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 76,
+      "description": "Long Run Loss Given Default (expressed as a grade) of the contract.\nIt represents the estimated proportion of the exposure at Default that is lost following the default of the counterparty and the recovery process. It can be populated if the bank has implemented a model outside of the application and intends to populate the datamart with this element pre-computed. In this case, the LGD corresponding to te LGD grade corresponds to an advanced and unsecured LGD.\n\nThis field will be ignored if the item is processed by the RiskAuthority engine using the standardized or FIRB approach.",
+      "default_value": null
+    },
+    {
+      "column_name": "SECURITIES_MARKET_VALUE_CCY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 77,
+      "description": "Currency of market value of the underlying security",
+      "default_value": null
+    },
+    {
+      "column_name": "ACCRUED_FEES",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 78,
+      "description": "Fees accrued but not matured (>0 for assets, <0 for liabilities).\nExpressed in the currency of the contract",
+      "default_value": null
+    },
+    {
+      "column_name": "SUB_TYPE",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 79,
+      "description": "Regulatory classification of the deal.\n\nAll possible values are available in table BIS_SUB_TYPE.",
+      "default_value": null
+    },
+    {
+      "column_name": "SLENDING",
+      "data_type": "VARCHAR2(10)",
+      "nullable": "Y",
+      "column_id": 80,
+      "description": "Type of Specialized lending",
+      "default_value": null
+    },
+    {
+      "column_name": "CASH_FIXING_RULE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 81,
+      "description": "Determines which type of fixing rule to apply to each coupon.\n\nValid values:\n\n- A: Post-fixed. Coupon rate is fixed at the end of the coupon period.\n- B: Pre-fixed. Coupon rate is fixed at the beginning of the coupon period.\n- O: OIS. Coupon rate is calculated as Overnight Index Swap rate.\n- C: Read All Values (Contractual). Coupon rate is reset at defined frequency which may be more frequent than coupon.",
+      "default_value": null
+    },
+    {
+      "column_name": "LGD_RATING_AGENCY",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 82,
+      "description": "The code of the internal agency that issued the Loss Given Default (expressed in grade or in decimal) for the current contract.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAST_DUE_DAYS",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 83,
+      "description": "Number of days of past due. Used in impairment process (Fermat IAS (obsolete)). No RiskAuthority Credit Risk treatment (see performing_status for RiskAuthority Credit Risk past dues)",
+      "default_value": null
+    },
+    {
+      "column_name": "PERFORMING_STATUS_CHANGE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 84,
+      "description": "Change date of the performing status of the transaction.\n\nUsed in Canadian Reports.",
+      "default_value": null
+    },
+    {
+      "column_name": "EL_STD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 85,
+      "description": "EL under Standard approach.\nMake sure the corresponding supervisor flag is checked for the application to use this field.",
+      "default_value": null
+    },
+    {
+      "column_name": "FLAG_ADJUSTMENT",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 86,
+      "description": "Flag for adjustment deals.\n\nPossible values:\nnull: The deal is not an adjustment deal.\nT: The deal is an adjustment deal and corresponds to a new deal with a positive amount\nN: The deal is an adjustment deal and corresponds to a new deal with a negative amount\nD: The deal is an adjustment deal and corresponds to a deleted deal\nR: The deal is an adjustment deal and corresponds to a modified deal\nr: The deal is not an adjustment deal but a row exists in an internal table that corresponds to a modified deal. You can replace the deal with the modified data thanks to the BIS adjustment > Swap this deal wit its adjustment option in the right-click popup menu (in the corresponding exposure window).\n\nPossible values:\nnull,T,D,R,N,r",
+      "default_value": null
+    },
+    {
+      "column_name": "PAST_DUE_INSTALLMENTS",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 87,
+      "description": "Sum of installments for which there hes been a default of payment from the past 90 days",
+      "default_value": null
+    },
+    {
+      "column_name": "IMPORTED_PD",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 88,
+      "description": "Imported PD.",
+      "default_value": null
+    },
+    {
+      "column_name": "OPEN_MATURITY",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 89,
+      "description": "Used for open repo. 'T' or 'F'",
+      "default_value": null
+    },
+    {
+      "column_name": "CLIENT_PROPRIETARY",
+      "data_type": "VARCHAR2(5)",
+      "nullable": "Y",
+      "column_id": 90,
+      "description": "The meaning of the CLIENT_PROPRIETARY column is not the same for repos as for reverse repos.\n\t\t\t\nFor repos, this column indicates whether the securities given in the repo are from clients' assets and margin collateral and whether the financial institution has rehypothecation rights.\nFor repos, the CLIENT_PROPRIETARY column can have the following values:\n- O: Own account--The securities given in the repo come from the financial institution's own account assets\n- H: The securities given in the repo have been received in transactions like collateral swaps, or reverse repos. The bank has rehypotecation rights on the securities and the securities have not been rehypothecated yet \n- MH: Margin collateral with rehypothecation rights-- The securities given in the repo come from derivative margin collateral. The financial institution have rehypotecation rights on the securities and the securities have not been rehypotecated yet.\n- CH: Client collateral with rehypothecation rights-- The securities given in the repo come from clients' assets and the financial entity has rehypothecation rights on the given securities.\nNote: If the column is empty, the preset value for securities given in a repo is 'O' (own account).\n\n\nFor reverse repos, he CLIENT_PROPRIETARY column indicates whether the financial institution has rehypothecation rights on the received securities.\nFor reverse repos, the CLIENT_PROPRIETARY column can have the following values:\n- H: The bank has rehypotecation rights on the securities received in the repo and the securities have not been rehypotecated yet\n- HH: The bank has rehypotecation rights on the securities received in the repo and the securities have already been rehypotecated yet\n- N: The bank does not have rehypotecation rights on the securities received in the repo.\nNote: If the column is empty, the preset value for securities received in a reverse repo is 'H'.",
+      "default_value": null
+    },
+    {
+      "column_name": "CENTRAL_BANK",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 91,
+      "description": "if eligible as a tender and being depot in a central bank, fill with the country of the central bank. This field will be filled with the country code of the central bank in question and be used to apply the appropriate haircut when calculating the liquidity buffer. For a repo-style product, it is filled when the counterparty of repo is a central bank",
+      "default_value": null
+    },
+    {
+      "column_name": "FIDUCIARY_ACCOUNT",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 92,
+      "description": "'T' if the transaction for the counterparty is done on behalf of its clients, a fiduciary account; 'F' if not",
+      "default_value": null
+    },
+    {
+      "column_name": "AMOUNT_1_CCY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 93,
+      "description": "Currency of the amount AMOUNT_1",
+      "default_value": null
+    },
+    {
+      "column_name": "AMOUNT_2_CCY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 94,
+      "description": "Currency of the amount AMOUNT_2",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM1",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 95,
+      "description": "Dimension 1",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM2",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 96,
+      "description": "Dimension 2",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM3",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 97,
+      "description": "Dimension 3",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM4",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 98,
+      "description": "Dimension 4",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM5",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 99,
+      "description": "Dimension 5",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM6",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 100,
+      "description": "Dimension 6",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM7",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 101,
+      "description": "Dimension 7",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM8",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 102,
+      "description": "Dimension 8",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM9",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 103,
+      "description": "Dimension 9",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM10",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 104,
+      "description": "Dimension 10",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM11",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 105,
+      "description": "Dimension 11",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM12",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 106,
+      "description": "Dimension 12",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM13",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 107,
+      "description": "Dimension 13",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM14",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 108,
+      "description": "Dimension 14",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM15",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 109,
+      "description": "Dimension 15",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM16",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 110,
+      "description": "Dimension 16",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM17",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 111,
+      "description": "Dimension 17",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM18",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 112,
+      "description": "Dimension 18",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM19",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 113,
+      "description": "Dimension 19",
+      "default_value": null
+    },
+    {
+      "column_name": "DIM20",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 114,
+      "description": "Dimension 20",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM1",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 115,
+      "description": "Numerical dimension 1",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM2",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 116,
+      "description": "Numerical dimension 2",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM3",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 117,
+      "description": "Numerical dimension 3",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM4",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 118,
+      "description": "Numerical dimension 4",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM5",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 119,
+      "description": "Numerical dimension 5",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM6",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 120,
+      "description": "Numerical dimension 6",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM7",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 121,
+      "description": "Numerical dimension 7",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM8",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 122,
+      "description": "Numerical dimension 8",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM9",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 123,
+      "description": "Numerical dimension 9",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM10",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 124,
+      "description": "Numerical dimension 10",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM11",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 125,
+      "description": "Numerical dimension 11",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM12",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 126,
+      "description": "Numerical dimension 12",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM13",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 127,
+      "description": "Numerical dimension 13",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM14",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 128,
+      "description": "Numerical dimension 14",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM15",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 129,
+      "description": "Numerical dimension 15",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM16",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 130,
+      "description": "Numerical dimension 16",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM17",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 131,
+      "description": "Numerical dimension 17",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM18",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 132,
+      "description": "Numerical dimension 18",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM19",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 133,
+      "description": "Numerical dimension 19",
+      "default_value": null
+    },
+    {
+      "column_name": "NDIM20",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 134,
+      "description": "Numerical dimension 20",
+      "default_value": null
+    },
+    {
+      "column_name": "ORIGINATION_COUNTRY",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 135,
+      "description": "Location that correspond to the management booking location",
+      "default_value": null
+    },
+    {
+      "column_name": "BUSINESS",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 136,
+      "description": "Business purpose of the deal",
+      "default_value": null
+    },
+    {
+      "column_name": "RATE_DEF_TYPE",
+      "data_type": "VARCHAR2(20)",
+      "nullable": "Y",
+      "column_id": 137,
+      "description": "Indicates how the interest cash flows will be generated. Can be either FIXED or FLOATING.",
+      "default_value": null
+    },
+    {
+      "column_name": "TENOR",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 138,
+      "description": "For floating rate deals, TENOR specifies that point on the curve that will be used to generate cash flows. Required if RATE_DEF_TYPE is FLOATING. Should not be provided if RATE_DEF_TYPE is FIXED.",
+      "default_value": null
+    },
+    {
+      "column_name": "CURVE_NAME",
+      "data_type": "VARCHAR2(50)",
+      "nullable": "Y",
+      "column_id": 139,
+      "description": "For floating rate deals, the name of the yield curve that will be used to generate cash flows. Required if RATE_DEF_TYPE is FLOATING. Should not be provided if RATE_DEF_TYPE is FIXED.",
+      "default_value": null
+    },
+    {
+      "column_name": "DISCOUNT_CURVE_NAME",
+      "data_type": "VARCHAR2(50)",
+      "nullable": "Y",
+      "column_id": 140,
+      "description": "Yield curve name for discount factor calculation",
+      "default_value": null
+    },
+    {
+      "column_name": "DEAL_TYPE",
+      "data_type": "VARCHAR2(3)",
+      "nullable": "Y",
+      "column_id": 141,
+      "description": "Types of the deal classified by the bank.",
+      "default_value": null
+    },
+    {
+      "column_name": "NOT_CONTINGENT_SOURCE",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 142,
+      "description": "When selected, the asset does not fulfill any of the following conditions.\n- The asset is not used with a clear and sole intent as a source of contingent funds\n- The asset is co-mingled with or used as hedges on trading positions designated as collateral\n- The asset is designated as credit enhancements in structured transactions\n- The asset is designated to cover operational costs.\nAll these conditions refer to §28 of the Basel III regulation on liquidity risk.\n\nPossible values:\n- T: True\n- F: False (default value)",
+      "default_value": null
+    },
+    {
+      "column_name": "OUT_CONTROL_TREASURER",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 143,
+      "description": "When selected, this flag indicates that the asset is outside control of the specific function or functions charged with managing the liquidity risk of the bank (typically the treasurer)\n\nThis flag refers to §29 of the Basel III regulation on liquidity risk\n\nPossible values:\n- T: True\n- F: False (default value)",
+      "default_value": null
+    },
+    {
+      "column_name": "QUALIFYING_TRANSACTION",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 144,
+      "description": "This flag indicates the Qualifying status of the derivative contract (if contract is cleared by a central counterparty). Possible values are T (Qualifying), F (Non-Qualifying), or NULL",
+      "default_value": "'T'"
+    },
+    {
+      "column_name": "CLEARING_HOUSE_CODE",
+      "data_type": "VARCHAR2(50)",
+      "nullable": "Y",
+      "column_id": 145,
+      "description": "When the deal is a transaction in a Central Counterparty Clearing framework, this field contains the entity_code of the clearing house (ENTITY table).\nFor Credit Risk risk module, when this field is filled and the clearing house is also listed in the BIS_CLEARING_HOUSE table as qualifying, then CSR.clearing_house_code is filled.",
+      "default_value": null
+    },
+    {
+      "column_name": "SII_SUB_TYPE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 146,
+      "description": "Identifies if the contract modeled is a repurchase agreement or securities lending. Possible values are: R - repurchase agreement, L - securities lending",
+      "default_value": null
+    },
+    {
+      "column_name": "LGD_EFF",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 147,
+      "description": "Effective Loss given default, defined by Basel II, Expressed in decimal.\nIt can be populated if the bank has implemented a model outside of the application and intend to populate the datamart with this element pre-computed. This field is applicable only in case the RiskAuthority Credit Risk calculation is processing this transaction under Advanced IRB approach. It will be ignored if the transaction is processed using the standardized or FIRB approach.\n\nExample:\n(0,3 for 30%)",
+      "default_value": null
+    },
+    {
+      "column_name": "BROKEN_PERIOD_TYPE",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 148,
+      "description": "Broken period type manages incomplete amortizing periods in the contract repayment schedule.\nPossible values:\n- B: Broken start short (default value)\n- E: Broken end short (mandatory value for open maturity repos/reverse repos)\n- C: Broken start long\n- F: Broken end long",
+      "default_value": null
+    },
+    {
+      "column_name": "INTEREST_PERIODICITY",
+      "data_type": "VARCHAR2(1)",
+      "nullable": "Y",
+      "column_id": 149,
+      "description": "Interest payment frequency\nPossible values:\n- A: Annual\n- S: Semi-annual\n- Q: Quarterly\n- M: Monthly\n- N: None (in fine, default value)",
+      "default_value": "'N'"
+    },
+    {
+      "column_name": "NEXT_FIXING_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 150,
+      "description": "For cash legs with a floating-rate, first rate reset date after the reporting date. The rate does not change from the reporting date to this date. After the next reset date, the system uses the rate reset schedule defined to fix the rate values.\nIf you do not import the next reset date in this field the RFo engine calculates it.",
+      "default_value": null
+    },
+    {
+      "column_name": "FIXING_PERIODICITY",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 151,
+      "description": "For floating-rate deals, frequency at which the rate is reset.\nThe possible values available from the TENOR table.\nImportant: the rate reset frequency must be lower than or equal to the interest payment frequency.\nIf you do not define a rate reset frequency on the deal record, the RFo engine uses the interest payment frequency as the reset frequency",
+      "default_value": null
+    },
+    {
+      "column_name": "FIXING_CURRENT_VALUE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 152,
+      "description": "For floating-rate deals, value at which the market rate was fixed on the last reset date before reporting date. Expressed as a percentage. Example, 5 for a rate of 5%.",
+      "default_value": null
+    },
+    {
+      "column_name": "RATE_MARKET_CONVENTION_ID",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 153,
+      "description": "Identifies the market convention that applies to the fixing date. For the first reset date the application will first take into account the next_fixing_date field if not null.",
+      "default_value": null
+    },
+    {
+      "column_name": "TRANSFERED",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 154,
+      "description": "Transferred financial assets. Possible values:\n      - TER: Transferred financial assets entirely recognized\n      - TPR: Transferred financial assets partially recognized (assets recognized to the extent of the continuing involvement of the institution)\n      - TED: Transferred financial assets entirely derecognized",
+      "default_value": null
+    },
+    {
+      "column_name": "LIQ_SUB_TYPE",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 155,
+      "description": "The RiskAuthority Liquidity Risk module uses this column for mapping the contract to the regulatory products. Possible values, by table, from the LIQ_STYPE_TNAME table.",
+      "default_value": null
+    },
+    {
+      "column_name": "ENCUMBRANCE_CODE",
+      "data_type": "VARCHAR2(10)",
+      "nullable": "Y",
+      "column_id": 156,
+      "description": "This column helps understanding whether an asset is available for encumbrance or not, for which reason, and is used as an input in the Asset encumbrance module.",
+      "default_value": null
+    },
+    {
+      "column_name": "CCP_EXPOSURE_TYPE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 157,
+      "description": "If the deal is a transaction in a Central Counterparty Clearing framework, more details about the transaction.\nPossible values:\n1: Client exposure to CCP with Clearing Member (CM) that guarantees performance.\n2: Client exposure to CCP with CM that does not guarantee performance.\n3: CM exposure to CCP for its own purposes.\n4: CM acting as intermediary between client and CCP, with reimbursement obligation.\n5: CM acting as intermediary between client and CCP, without reimbursement obligation.",
+      "default_value": null
+    },
+    {
+      "column_name": "RECOGNIZED_ASSET_REF",
+      "data_type": "VARCHAR2(20)",
+      "nullable": "Y",
+      "column_id": 158,
+      "description": "For the leverage ratio process, user-defined reference for asset recognition.",
+      "default_value": null
+    },
+    {
+      "column_name": "RECOURSE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 159,
+      "description": "Recourse.\nPossible values:\n- R: Recourse\n- N: No recourse",
+      "default_value": null
+    },
+    {
+      "column_name": "REPAYMENT_RIGHTS",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 160,
+      "description": "Repayment rights.\nPossible values:\n- R: On demand or short notice\n- O: Other",
+      "default_value": null
+    },
+    {
+      "column_name": "FORBEARANCE_MEASURES",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 161,
+      "description": "Status of forbearance and renegotiation.",
+      "default_value": null
+    },
+    {
+      "column_name": "FORBEARANCE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 162,
+      "description": "Date of the forbearance and renegotiation status.",
+      "default_value": null
+    },
+    {
+      "column_name": "FIRST_FORBEARANCE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 163,
+      "description": "Date when the first forbearance measure has been granted.",
+      "default_value": null
+    },
+    {
+      "column_name": "NB_FORBEARANCES",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 164,
+      "description": "Identifies the number of times the deal has been granted a forbearance measure. 0 means the deal is non-performing but has not received any forbearance measure.\nNull means this information is not relevant.",
+      "default_value": null
+    },
+    {
+      "column_name": "DEFAULT_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 165,
+      "description": "Date of the default status of the instrument.",
+      "default_value": null
+    },
+    {
+      "column_name": "RECOVERIES_SINCE_DEFAULT",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 166,
+      "description": "Cumulative recoveries since default.",
+      "default_value": null
+    },
+    {
+      "column_name": "TENOR_BASED_FREQUENCY",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 167,
+      "description": "Indicates whether the frequency fields are defined using flexible tenors. Possible values:\n- T: Selected. The frequencies are defined using tenors.\n- F: Cleared. The frequencies are not defined using tenors.",
+      "default_value": null
+    },
+    {
+      "column_name": "FIXING_PERIOD_TENOR",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 168,
+      "description": "Rate reset frequency in tenor format [nnYnnMnnD] (example: 7D, 1M, 1Y2M10D). If you leave the field empty, the software uses the interest payment frequency tenor (preset setup).",
+      "default_value": null
+    },
+    {
+      "column_name": "INTEREST_PERIOD_TENOR",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 169,
+      "description": "Interest payment frequency in tenor format [nnYnnMnnD] (example: 7D, 1M, 1Y2M10D). Required for tenor-based frequency deals.",
+      "default_value": null
+    },
+    {
+      "column_name": "FEES",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 170,
+      "description": "All buying fees at the value date (upfront).\nBy convention the fee is positive if the bank receives it.",
+      "default_value": null
+    },
+    {
+      "column_name": "NOTICE_PERIOD",
+      "data_type": "NUMBER(4)",
+      "nullable": "Y",
+      "column_id": 171,
+      "description": "Applicable notice period before ending a repurchase agreement, in number of days. Either leave the field empty or import a positive number.",
+      "default_value": null
+    },
+    {
+      "column_name": "GROSS_CARRYING_VALUE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 172,
+      "description": "The gross carrying value of the contract. For assets, import a positive amount. For liabilities, import a negative amount. For forward-starting contracts, import the gross carrying value at the value date of the contract.",
+      "default_value": null
+    },
+    {
+      "column_name": "CALENDAR_CODE",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 173,
+      "description": "Current calendar for the deal. If this field is not null, this is the calendar used to fix the cash flow schedule through the pay day convention/calc day convention. Else use the calendar linked to the deal's currency, else no calendar.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAY_DAY_CONVENTION",
+      "data_type": "NUMBER(2)",
+      "nullable": "Y",
+      "column_id": 174,
+      "description": "Business day convention to generate payment dates of interest cash flows.\n - 1 no date adjustment,\n - 2 next good business day,\n - 3 previous good business day,\n - 4 modified following business day,\n - 5 end of month - no adjustment,\n - 6 end of month - next good business day,\n - 7 end of month - previous good business day.\n If missing, payment date = calculation date.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAYMENT_DAY_RULE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 175,
+      "description": "Calculation date reference to generate payment dates of interest cash flows:\n - C: calculation date,\n - N: Number of days with respect to calculation date,\n - B: Number of business days with respect to calculation date,\n - M: Day in month,\n - E: End of month,\n - A: At maturity.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAYMENT_DAY_VALUE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 176,
+      "description": "According to payment_day_rule, number of days (for N) or number of business days (for B) or day in month (for M) or ignored (for E and A)",
+      "default_value": null
+    },
+    {
+      "column_name": "PAY_DAY_CONVENTION_N",
+      "data_type": "NUMBER(2)",
+      "nullable": "Y",
+      "column_id": 177,
+      "description": "Business day convention to generate payment dates of nominal cash flows.\n- 1 no date adjustment,\n- 2 next good business day,\n- 3 previous good business day,\n- 4 modified following business day,\n- 5 end of month - no adjustment,\n- 6 end of month - next good business day,\n- 7 end of month - previous good business day.\nIf missing, pay_day_convention is used.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAYMENT_DAY_RULE_N",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 178,
+      "description": "Calculation date reference to generate payment dates of nominal cash flows :\n- C: calculation date,\n- N: Number of days with respect to calculation date,\n- B: Number of business days with respect to calculation date,\n- M: Day in month,\n- E: End of month.",
+      "default_value": null
+    },
+    {
+      "column_name": "PAYMENT_DAY_VALUE_N",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 179,
+      "description": "According to payment_day_rule_n, number of days (for N) or number of business days (for B) or day in month (for M) or ignored (for E)",
+      "default_value": null
+    },
+    {
+      "column_name": "IRR_POSITION_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 180,
+      "description": "IRR Position Date (next_coupon_date):\n In Interest Rate Risk Approach, date defining the end of the Interest Rate Risk Position. This date will have priority over the next fixing date",
+      "default_value": null
+    },
+    {
+      "column_name": "NPE_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 181,
+      "description": "Only for CAD use Date at which the deal is identified as Non Performing Exposure.",
+      "default_value": null
+    },
+    {
+      "column_name": "AVA",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 182,
+      "description": "Additional value adjustment performed by the institution on trading book positions that are subject to the standards for prudent valuation.\n\tExample of valuation adjustments are due to: unearned credit spreads, close-out costs, operational risks, market price uncertainty, early termination, investing and funding costs, future administrative costs and, where relevant, model risk.\n\tAmount expressed in the currency of the contract.",
+      "default_value": null
+    },
+    {
+      "column_name": "OTH_DED",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 183,
+      "description": "Other own funds reductions related to the asset item.\n\tAmount expressed in the currency of the contract.",
+      "default_value": null
+    },
+    {
+      "column_name": "TRIPARTITE_CODE",
+      "data_type": "VARCHAR2(50)",
+      "nullable": "Y",
+      "column_id": 184,
+      "description": "The trusted agent or the clearing agent under tripartite repo arrangement",
+      "default_value": null
+    },
+    {
+      "column_name": "TRIPARTITE_INFO",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 185,
+      "description": "In the case of a tri-party repo, the characteristic of tri-party repo arrangement:\nA : Third party defined TRIPARTITE_CODE is the agent / custodian, \nB : Bank is the agent of the tri-party repo and provides indemnity to the counterparty in COUNTERPARTY_CODE only, limited to the difference between exposure leg and collateral leg, \nC : Bank is the agent of the tri-party repo and provides indemnity to both counterparty in COUNTERPARTY_CODE and TRIPARTITE_CODE, limited to the difference between exposure leg and collateral leg, \nD : Bank is the agent of the tri-party repo and provides indemnity to the counterparty in COUNTERPARTY_CODE only, and is economically exposure to underlying security or the cash in the transaction to an amount greater than the exposure covered by the add-on, \nE : Bank is the agent of the tri-party repo and provides indemnity to both counterparty in COUNTERPARTY_CODE and TRIPARTITE_CODE, and is economically exposure to both the underlying security and the cash in the transaction to an amount greater than the exposure covered by the add-on,\nF : Bank is the agent of the tri-party repo but does not provide any indemnity.",
+      "default_value": null
+    },
+    {
+      "column_name": "PROBATION_PERIOD_START_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 186,
+      "description": "Indicates the starting date of the probation period",
+      "default_value": null
+    },
+    {
+      "column_name": "PURCHASED_IN_DEFAULT",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 187,
+      "description": "To flag all the purchased credit-impaired financial assets.\nValues: T if purchased credit-impaired financial assets\nF if not (default value)",
+      "default_value": "'F'"
+    },
+    {
+      "column_name": "LGD_EFF_FLOOR",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 188,
+      "description": "LGD* Floor.",
+      "default_value": null
+    },
+    {
+      "column_name": "SHADOW_RISK",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 189,
+      "description": "Information of the usage of the cash by security lender (counterparty) or the lent security by the counterparty in the case of a collateral upgrade transaction to tackle the risk of shadow banking.\nThe possible values are:\nT : for RR, liquidity mismatch and not meeting the min standards\nL : for RR, liquidity mismatch, but the reinvestment of cash collateral by the securities lender meets the min standards \nC : for collateral upgrade (CUT), security receiver will re-use the securities \nF: RR or CUT, no maturity or liquidity risk mismatch, or security receiver will not re-use the security  \nDefault value : Null",
+      "default_value": null
+    },
+    {
+      "column_name": "MARGIN_TYPE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 190,
+      "description": "Whether the collateral record acts as a variation margin or an initial margin.\nPossible values:\n- V: Variation Margin.\n- I: Initial Margin. \n- Null: Not Applicable.",
+      "default_value": null
+    },
+    {
+      "column_name": "BANKRUPTCY_REMOTE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 191,
+      "description": "When selected, the collateral will be considered as segregated and bankruptcy remote.\nPossible values:\n- T: Bankruptcy remote.\n- F/Null: Not bankruptcy remote.",
+      "default_value": null
+    },
+    {
+      "column_name": "OPTION_TYPE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 192,
+      "description": "The option type. Possible values:\n- C: Callable\n- P: Puttable\n- B: Both",
+      "default_value": null
+    },
+    {
+      "column_name": "EXERCISE_TYPE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 193,
+      "description": "The option exercise type. Possible values:\n- A: American\n- E: European\n- B: Bermudan",
+      "default_value": null
+    },
+    {
+      "column_name": "LOCKOUT_DATE",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 194,
+      "description": "The lockout date of callable or puttable.",
+      "default_value": null
+    },
+    {
+      "column_name": "PUT_PRICE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 195,
+      "description": "Put price. In percentage of the face value. For example 102 for 102% of the face value.",
+      "default_value": null
+    },
+    {
+      "column_name": "CALL_PRICE",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 196,
+      "description": "Call price. In percentage of the face value. For example 98 for 98% of the face value.",
+      "default_value": null
+    },
+    {
+      "column_name": "EXERCISE_FREQ_TENOR",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 197,
+      "description": "Exercise frequency for the call/put option in tenor format 'nnYnnMnnD'.\n        Examples: 7D, 1M, 1Y, 1Y6M. Automatically set to the coupon frequency when not provided.",
+      "default_value": null
+    },
+    {
+      "column_name": "CAPFLOOR_PERIOD_START",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 198,
+      "description": "Cap/Floor application period start tenor, relative to the value date, from which embedded Cap/Floor will be applied.",
+      "default_value": null
+    },
+    {
+      "column_name": "CAPFLOOR_PERIOD_LENGTH",
+      "data_type": "VARCHAR2(12)",
+      "nullable": "Y",
+      "column_id": 199,
+      "description": "Cap/Floor application period length, relative to the Cap/Floor application period start, within which embedded Cap/Floor will be applied.",
+      "default_value": null
+    },
+    {
+      "column_name": "CAP",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 200,
+      "description": "For floating-rate contracts, the maximum interest rate value in percentage. For example 3 for 3%.",
+      "default_value": null
+    },
+    {
+      "column_name": "FLOOR",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 201,
+      "description": "For floating-rate contracts, the minimum interest rate value in percentage. For example 3 for 3%.",
+      "default_value": null
+    },
+    {
+      "column_name": "VOLATILITY_TYPE",
+      "data_type": "VARCHAR2(16)",
+      "nullable": "Y",
+      "column_id": 202,
+      "description": "Volatility cube reference used to price the embedded cap, floor, or both. Possible values from the TYPE_FAMILY_VOL table.",
+      "default_value": null
+    },
+    {
+      "column_name": "VOLATILITY",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 203,
+      "description": "Volatility value used to price the embedded cap, floor, or both, in percentage. For example 15 for 15%.",
+      "default_value": null
+    },
+    {
+      "column_name": "REPO_REFERENCE",
+      "data_type": "VARCHAR2(101)",
+      "nullable": "Y",
+      "column_id": 204,
+      "description": "Reference of the SFT transaction when the SFT has multiple legs defined in multiple REPO records (e.g. reference of the collateral swap transaction). This reference is nullable. When not populated, the reference of the transaction remains the contract_reference.",
+      "default_value": null
+    },
+    {
+      "column_name": "SUB_TYPE_CCF",
+      "data_type": "VARCHAR2(30)",
+      "nullable": "Y",
+      "column_id": 205,
+      "description": "Additional sub_type for CCF mapping.",
+      "default_value": null
+    },
+    {
+      "column_name": "LVR_FUNDING_TYPE",
+      "data_type": "VARCHAR2(5)",
+      "nullable": "Y",
+      "column_id": 206,
+      "description": "The funding type for LVR. Possible values:\n\tCF: Client Financing\n\tFCF: Franchise Client Financing\n\tINTRA: Intragroup trade (can be used as override)",
+      "default_value": null
+    },
+    {
+      "column_name": "IRRBB_TYPE",
+      "data_type": "VARCHAR2(100)",
+      "nullable": "Y",
+      "column_id": 207,
+      "description": "Type used to map the contract according to the breakdown required by the Regulatory Reporting for IRRBB.",
+      "default_value": null
+    },
+    {
+      "column_name": "FLAG_TRIGGER_BEFORE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 208,
+      "description": "Obsolete (kept for backward compatibility). Do not use.",
+      "default_value": null
+    },
+    {
+      "column_name": "FLAG_TRIGGER_AFTER",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 209,
+      "description": "Obsolete (kept for backward compatibility). Do not use.",
+      "default_value": null
+    },
+    {
+      "column_name": "IMPORT_SOURCE",
+      "data_type": "VARCHAR2(20)",
+      "nullable": "Y",
+      "column_id": 210,
+      "description": "Column where the source of each row can be stored. Only codes referenced in the IMPORT_SOURCE table can be used to fill in the import_source column.",
+      "default_value": null
+    },
+    {
+      "column_name": "STATUS4EYES",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 211,
+      "description": "4eyes validation status",
+      "default_value": null
+    },
+    {
+      "column_name": "FERMAT_ID",
+      "data_type": "NUMBER",
+      "nullable": "Y",
+      "column_id": 212,
+      "description": "Application unique row identifier",
+      "default_value": null
+    },
+    {
+      "column_name": "STAGING_SOURCE",
+      "data_type": "VARCHAR2(16)",
+      "nullable": "Y",
+      "column_id": 213,
+      "description": "Identifier of the adjustment records pack that is associated to this record.",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_NUMBER",
+      "data_type": "NUMBER(5)",
+      "nullable": "Y",
+      "column_id": 214,
+      "description": "Indicates the code of the error (constraint ID) detected during the last check error process. See table_constraints.constraint_id.",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_DATETIME",
+      "data_type": "DATE",
+      "nullable": "Y",
+      "column_id": 215,
+      "description": "Date+time of the last recheck process.\nNULL indicates that the row has not been rechecked yet.",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_CONSTRAINTS",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 216,
+      "description": "Constraints selected by the last recheck process:\n'A': any constraints (mandatory + relevant)\n'M': mandatory constraints\nNULL: row has not been rechecked yet",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_MODE",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 217,
+      "description": "Recheck mode of the last recheck process:\n'N': simple recheck (for a product, stop the recheck on a row on the first violated constraint, and then process the next product)\n'Y': full recheck (do not stop the recheck on a row when a constraint is violated, check all constraints per row)\nNULL: row has not been rechecked yet",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 218,
+      "description": "Status of the row updated by the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME)\n'0'=row is ok\n'1'=at least one relevant constraint is violated\n'2'=at least one mandatory constraint is violated at least",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_G",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 219,
+      "description": "Status of the row for GEM product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for GEM\n'1'=at least one GEM relevant constraint is violated\n'2'=at least one GEM mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_R",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 220,
+      "description": "Status of the row for REP product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for REP\n'1'=at least one REP relevant constraint is violated\n'2'=at least one REP mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_M",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 221,
+      "description": "Status of the row for RiskAuthority Market Risk product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for RiskAuthority Market Risk\n'1'=at least one RiskAuthority Market Risk relevant constraint is violated\n'2'=at least one RiskAuthority Market Risk mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_A",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 222,
+      "description": "Status of the row for Fermat ALM (obsolete) product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for Fermat ALM (obsolete)\n'1'=at least one Fermat ALM (obsolete) relevant constraint is violated\n'2'=at least one Fermat ALM (obsolete) mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_B",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 223,
+      "description": "Status of the row for BIS product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for BIS\n'1'=at least one BIS relevant constraint is violated\n'2'=at least one BIS mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_K",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 224,
+      "description": "Status of the row for CCAR product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for CCAR\n'1'=at least one CCAR relevant constraint is violated\n'2'=at least one CCAR mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_S",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 225,
+      "description": "Status of the row for SII product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for SII\n'1'=at least one SII relevant constraint is violated\n'2'=at least one SII mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_L",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 226,
+      "description": "Status of the row for LR product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for LR\n'1'=at least one LR relevant constraint is violated\n'2'=at least one LR mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_O",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 227,
+      "description": "Status of the row for BRRF product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for BRRF\n'1'=at least one BRRF relevant constraint is violated\n'2'=at least one BRRF mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_T",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 228,
+      "description": "Status of the row for VCFE product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for VCFE\n'1'=at least one VCFE relevant constraint is violated\n'2'=at least one VCFE mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_W",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 229,
+      "description": "Status of the row for LO product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for LO\n'1'=at least one LO relevant constraint is violated\n'2'=at least one LO mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_Y",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 230,
+      "description": "Status of the row for SAE product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for SAE\n'1'=at least one SAE relevant constraint is violated\n'2'=at least one SAE mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_D",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 231,
+      "description": "Status of the row for RCSO product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for RCSO\n'1'=at least one RCSO relevant constraint is violated\n'2'=at least one RCSO mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_V",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 232,
+      "description": "Status of the row for RCO product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for RCO\n'1'=at least one RCO relevant constraint is violated\n'2'=at least one RCO mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_X",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 233,
+      "description": "Status of the row for CUST product after the last recheck:\nNULL=row has not been rechecked yet, see CHECK_DATETIME\n'0'=row is ok for CUST\n'1'=at least one CUST relevant constraint is violated\n'2'=at least one CUST mandatory constraint is violated",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_Z",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 234,
+      "description": "Status of the row for Z product",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_F",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 235,
+      "description": "Status of the row for F product",
+      "default_value": null
+    },
+    {
+      "column_name": "CHECK_ERROR_STATUS_E",
+      "data_type": "CHAR(1)",
+      "nullable": "Y",
+      "column_id": 236,
+      "description": "Status of the row for E product",
+      "default_value": null
+    }
+  ],
+  "constraints": [
+    {
+      "constraint_id": 9190,
+      "constraint_name": "CHK_REPO_001",
+      "constraint_type": "C",
+      "source": "repo_type is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9191,
+      "constraint_name": "CHK_REPO_002",
+      "constraint_type": "C",
+      "source": "book_code is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9192,
+      "constraint_name": "CHK_REPO_003",
+      "constraint_type": "C",
+      "source": "trade_date<=value_date",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9193,
+      "constraint_name": "CHK_REPO_004",
+      "constraint_type": "C",
+      "source": "value_date<maturity_date",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9194,
+      "constraint_name": "CHK_REPO_005",
+      "constraint_type": "C",
+      "source": "security_nominal>=0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9195,
+      "constraint_name": "CHK_REPO_006",
+      "constraint_type": "C",
+      "source": "cash_nominal>=0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 15565,
+      "constraint_name": "CHK_REPO_007",
+      "constraint_type": "C",
+      "source": "cash_accrual_basis in ('1','2','3','4','5','B')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9197,
+      "constraint_name": "CHK_REPO_008",
+      "constraint_type": "C",
+      "source": "cash_interest_rate>=0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9199,
+      "constraint_name": "CHK_REPO_009",
+      "constraint_type": "C",
+      "source": "maturity_date>=to_date(sys_context('RAY_RCO_SI','RD'),'YYYYMMDD')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9201,
+      "constraint_name": "CHK_REPO_010",
+      "constraint_type": "C",
+      "source": "(securities_market_value<>0 and securities_market_value is not null) or security_nominal is not null or security_reference is null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9202,
+      "constraint_name": "CHK_REPO_011",
+      "constraint_type": "C",
+      "source": "(repo_type='R' and cash_nominal is null) or (cash_nominal_plus_accruals<>0 and cash_nominal_plus_accruals is not null) or cash_accrual_basis is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9203,
+      "constraint_name": "CHK_REPO_012",
+      "constraint_type": "C",
+      "source": "exclude_from_netting in ('T', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9204,
+      "constraint_name": "CHK_REPO_013",
+      "constraint_type": "C",
+      "source": "remargining_frequency > 0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9205,
+      "constraint_name": "CHK_REPO_014",
+      "constraint_type": "C",
+      "source": "revaluation_frequency > 0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9206,
+      "constraint_name": "CHK_REPO_015",
+      "constraint_type": "C",
+      "source": "cash_currency is not null or (cash_nominal is null and accrued_fees is null and (securities_market_value is null or securities_market_value_ccy is not null))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9207,
+      "constraint_name": "CHK_REPO_016",
+      "constraint_type": "C",
+      "source": "zero_haircut_eligible in ('T','F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9210,
+      "constraint_name": "CHK_REPO_019",
+      "constraint_type": "C",
+      "source": "optional_repo in ('T','F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9211,
+      "constraint_name": "CHK_REPO_020",
+      "constraint_type": "C",
+      "source": "maturity_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9212,
+      "constraint_name": "CHK_REPO_021",
+      "constraint_type": "C",
+      "source": "trade_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9213,
+      "constraint_name": "CHK_REPO_022",
+      "constraint_type": "C",
+      "source": "value_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9214,
+      "constraint_name": "CHK_REPO_023",
+      "constraint_type": "C",
+      "source": "status4eyes in ('I', 'U', 'D', 'R', 'V', 'T')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9215,
+      "constraint_name": "CHK_REPO_024",
+      "constraint_type": "C",
+      "source": "cash_nominal is null or cash_currency is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9217,
+      "constraint_name": "CHK_REPO_026",
+      "constraint_type": "C",
+      "source": "not(lgd_rating_agency is null and lgd_rating is not null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 14567,
+      "constraint_name": "CHK_REPO_027",
+      "constraint_type": "C",
+      "source": "coalesce(rate_def_type,'FLOATING')!='FIXED' or cash_interest_rate is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9219,
+      "constraint_name": "CHK_REPO_028",
+      "constraint_type": "C",
+      "source": "value_date is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9221,
+      "constraint_name": "CHK_REPO_029",
+      "constraint_type": "C",
+      "source": "cash_nominal is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9222,
+      "constraint_name": "CHK_REPO_030",
+      "constraint_type": "C",
+      "source": "cash_currency is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9223,
+      "constraint_name": "CHK_REPO_031",
+      "constraint_type": "C",
+      "source": "cash_accrual_basis is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9225,
+      "constraint_name": "CHK_REPO_032",
+      "constraint_type": "C",
+      "source": "flag_adjustment in ('D','R','T','N','r')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9226,
+      "constraint_name": "CHK_REPO_033",
+      "constraint_type": "C",
+      "source": "open_maturity is null or open_maturity in ('T','F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9227,
+      "constraint_name": "CHK_REPO_034",
+      "constraint_type": "C",
+      "source": "fiduciary_account is null or fiduciary_account in ('T','F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9228,
+      "constraint_name": "CHK_REPO_035",
+      "constraint_type": "C",
+      "source": "(open_maturity is not null and open_maturity = 'T') or maturity_date is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9229,
+      "constraint_name": "CHK_REPO_036",
+      "constraint_type": "C",
+      "source": "security_reference is null or security_nominal is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 8274,
+      "constraint_name": "CHK_REPO_037",
+      "constraint_type": "C",
+      "source": "client_proprietary is null or ( nvl(repo_type,'R')='RR' and client_proprietary in ('H','HH','N') ) or ( nvl(repo_type,'R')='R' and client_proprietary in ('O','H','MH','CH') )",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9233,
+      "constraint_name": "CHK_REPO_040",
+      "constraint_type": "C",
+      "source": "qualifying_transaction is null or qualifying_transaction in ('T', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9234,
+      "constraint_name": "CHK_REPO_041",
+      "constraint_type": "C",
+      "source": "is_valid_tenor(tenor) = 'T'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12164,
+      "constraint_name": "CHK_REPO_042",
+      "constraint_type": "C",
+      "source": "rate_def_type='FIXED' or cash_fixing_rule is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9236,
+      "constraint_name": "CHK_REPO_043",
+      "constraint_type": "C",
+      "source": "discount_curve_name is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9239,
+      "constraint_name": "CHK_REPO_046",
+      "constraint_type": "C",
+      "source": "(rate_def_type='FIXED' and curve_name is null and tenor is null) or (rate_def_type='FLOATING' and curve_name is not null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17223,
+      "constraint_name": "CHK_REPO_047",
+      "constraint_type": "C",
+      "source": "cash_fixing_rule not in ('O','C') or (cash_fixing_rule in ('O','C') and rate_def_type='FLOATING' and rate_def_type is not null and tenor is not null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17231,
+      "constraint_name": "CHK_REPO_048",
+      "constraint_type": "C",
+      "source": "cash_fixing_rule in ('B','O','A','C')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9242,
+      "constraint_name": "CHK_REPO_051",
+      "constraint_type": "C",
+      "source": "contract_type is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12001,
+      "constraint_name": "CHK_REPO_053",
+      "constraint_type": "C",
+      "source": "nvl(tenor_based_frequency,'F') ='T' or interest_periodicity in ('A','S','Q','M','N')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 8519,
+      "constraint_name": "CHK_REPO_054",
+      "constraint_type": "C",
+      "source": "broken_period_type in ('B','E','C','F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 8520,
+      "constraint_name": "CHK_REPO_055",
+      "constraint_type": "C",
+      "source": "( open_maturity is null or open_maturity = 'F' or broken_period_type is null or broken_period_type = 'E'  )",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12166,
+      "constraint_name": "CHK_REPO_056",
+      "constraint_type": "C",
+      "source": "next_fixing_date > pack_install.get_reporting_date",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 8522,
+      "constraint_name": "CHK_REPO_057",
+      "constraint_type": "C",
+      "source": "next_fixing_date < maturity_date",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 8523,
+      "constraint_name": "CHK_REPO_058",
+      "constraint_type": "C",
+      "source": "next_fixing_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9490,
+      "constraint_name": "CHK_REPO_059",
+      "constraint_type": "C",
+      "source": "coalesce(rate_def_type,'xxx')<>'FLOATING' or tenor is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 10102,
+      "constraint_name": "CHK_REPO_060",
+      "constraint_type": "C",
+      "source": "rate_def_type is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12002,
+      "constraint_name": "CHK_REPO_063",
+      "constraint_type": "C",
+      "source": "ccp_exposure_type is null or ( ccp_exposure_type in (1,2,3,4,5) and clearing_house_code is not null )",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 6222,
+      "constraint_name": "CHK_REPO_064",
+      "constraint_type": "C",
+      "source": "pack_table_trigger_f.encumbrance_code_tester('REPO', repo_type, encumbrance_code)='Y'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12167,
+      "constraint_name": "CHK_REPO_065",
+      "constraint_type": "C",
+      "source": "recourse is null or recourse in ('R', 'N')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12168,
+      "constraint_name": "CHK_REPO_066",
+      "constraint_type": "C",
+      "source": "repayment_rights is null or repayment_rights in ('R', 'O')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 15567,
+      "constraint_name": "CHK_REPO_067",
+      "constraint_type": "C",
+      "source": "tenor_based_frequency is null or tenor_based_frequency in ('T', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12267,
+      "constraint_name": "CHK_REPO_068",
+      "constraint_type": "C",
+      "source": "is_valid_tenor(fixing_period_tenor) = 'T'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 12268,
+      "constraint_name": "CHK_REPO_069",
+      "constraint_type": "C",
+      "source": "is_valid_tenor(interest_period_tenor) = 'T'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 15568,
+      "constraint_name": "CHK_REPO_070",
+      "constraint_type": "C",
+      "source": "nvl(tenor_based_frequency,'F') <> 'T' or interest_period_tenor is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 15569,
+      "constraint_name": "CHK_REPO_071",
+      "constraint_type": "C",
+      "source": "nvl(tenor_based_frequency,'F') <> 'T' or (interest_periodicity is null and fixing_periodicity is null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 11848,
+      "constraint_name": "CHK_REPO_073",
+      "constraint_type": "C",
+      "source": "MATURITY_DATE is not null or (OPEN_MATURITY is not null and OPEN_MATURITY = 'T')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 11849,
+      "constraint_name": "CHK_REPO_074",
+      "constraint_type": "C",
+      "source": "NOTICE_PERIOD > 0",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 14497,
+      "constraint_name": "CHK_REPO_075",
+      "constraint_type": "C",
+      "source": "payment_day_rule is null or payment_day_rule!='M' or payment_day_value between 1 and 31",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 14498,
+      "constraint_name": "CHK_REPO_076",
+      "constraint_type": "C",
+      "source": "payment_day_rule_n is null or payment_day_rule_n!='M' or payment_day_value_n between 1 and 31",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16240,
+      "constraint_name": "CHK_REPO_077",
+      "constraint_type": "C",
+      "source": "FIRST_FORBEARANCE_DATE is null or NB_FORBEARANCES >= 1 ",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16241,
+      "constraint_name": "CHK_REPO_078",
+      "constraint_type": "C",
+      "source": "FIRST_FORBEARANCE_DATE is null or NPE_DATE is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16247,
+      "constraint_name": "CHK_REPO_079",
+      "constraint_type": "C",
+      "source": "NB_FORBEARANCES is null or NPE_DATE is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16771,
+      "constraint_name": "CHK_REPO_080",
+      "constraint_type": "C",
+      "source": "forbearance_date is null or forbearance_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16352,
+      "constraint_name": "CHK_REPO_081",
+      "constraint_type": "C",
+      "source": "npe_date is null or npe_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16355,
+      "constraint_name": "CHK_REPO_082",
+      "constraint_type": "C",
+      "source": "first_forbearance_date is null or first_forbearance_date between to_date(sys_context('RAY_RCO_SI','MIN_DATE'),'DD/MM/YYYY') and to_date(sys_context('RAY_RCO_SI','MAX_DATE'),'DD/MM/YYYY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16248,
+      "constraint_name": "CHK_REPO_083",
+      "constraint_type": "C",
+      "source": "( TRIPARTITE_INFO is null and TRIPARTITE_CODE is null ) or ( TRIPARTITE_INFO is not null and TRIPARTITE_CODE is not null )",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16249,
+      "constraint_name": "CHK_REPO_084",
+      "constraint_type": "C",
+      "source": "TRIPARTITE_INFO is null or TRIPARTITE_INFO in ('A', 'B', 'C', 'D', 'E', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16356,
+      "constraint_name": "CHK_REPO_085",
+      "constraint_type": "C",
+      "source": "purchased_in_default is null or purchased_in_default in ('T', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 15786,
+      "constraint_name": "CHK_REPO_086",
+      "constraint_type": "C",
+      "source": "REPO_TYPE <> 'R' or ENCUMBRANCE_CODE is null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16716,
+      "constraint_name": "CHK_REPO_087",
+      "constraint_type": "C",
+      "source": "SHADOW_RISK is null or SHADOW_RISK='F' or (SHADOW_RISK in ('L','T') and REPO_TYPE='RR') or (SHADOW_RISK in'C' and REPO_TYPE='R')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16717,
+      "constraint_name": "CHK_REPO_088",
+      "constraint_type": "C",
+      "source": "SHADOW_RISK is null or SHADOW_RISK in ('T','L','C','F','*') ",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16718,
+      "constraint_name": "CHK_REPO_089",
+      "constraint_type": "C",
+      "source": "bankruptcy_remote <> 'T' or margin_type is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16719,
+      "constraint_name": "CHK_REPO_090",
+      "constraint_type": "C",
+      "source": "bankruptcy_remote is null or bankruptcy_remote in ('T', 'F')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16720,
+      "constraint_name": "CHK_REPO_091",
+      "constraint_type": "C",
+      "source": "margin_type is null or margin_type in ('I', 'V')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16722,
+      "constraint_name": "CHK_REPO_096",
+      "constraint_type": "C",
+      "source": "payment_day_rule is null or payment_day_rule in ('C','N','M','E','A','B')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16772,
+      "constraint_name": "CHK_REPO_097",
+      "constraint_type": "C",
+      "source": "payment_day_rule_n is null or payment_day_rule_n in ('C','N','M','E','B')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16774,
+      "constraint_name": "CHK_REPO_098",
+      "constraint_type": "C",
+      "source": "option_type is null or exercise_type is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16775,
+      "constraint_name": "CHK_REPO_099",
+      "constraint_type": "C",
+      "source": "option_type is null or lockout_date is not null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16776,
+      "constraint_name": "CHK_REPO_100",
+      "constraint_type": "C",
+      "source": "nvl(tenor_based_frequency,'F') <> 'T' or option_type is null",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16777,
+      "constraint_name": "CHK_REPO_101",
+      "constraint_type": "C",
+      "source": "option_type is null or option_type in ('C','P','B')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16778,
+      "constraint_name": "CHK_REPO_102",
+      "constraint_type": "C",
+      "source": "option_type is null or (interest_periodicity is not null and interest_periodicity in ('A','S','Q','M'))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16779,
+      "constraint_name": "CHK_REPO_103",
+      "constraint_type": "C",
+      "source": "import_cf not in ('P','T')  or (option_type is null and exercise_type is null and lockout_date is null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16780,
+      "constraint_name": "CHK_REPO_104",
+      "constraint_type": "C",
+      "source": "cap is null or floor is null or cap > floor",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16781,
+      "constraint_name": "CHK_REPO_105",
+      "constraint_type": "C",
+      "source": "(volatility is null and volatility_type is null) or (cap is not null or floor is not null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16782,
+      "constraint_name": "CHK_REPO_106",
+      "constraint_type": "C",
+      "source": "rate_def_type='FLOATING' or (cap is null and floor is null)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16783,
+      "constraint_name": "CHK_REPO_107",
+      "constraint_type": "C",
+      "source": "is_valid_tenor(exercise_freq_tenor)='T'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16643,
+      "constraint_name": "CHK_REPO_110",
+      "constraint_type": "C",
+      "source": "LVR_FUNDING_TYPE is null or LVR_FUNDING_TYPE in ('CF','FCF','INTRA')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17238,
+      "constraint_name": "FK_REPO_001",
+      "constraint_type": "E",
+      "source": "contract_category='REPO'",
+      "parent_table_name": "CONTRACT_TYPES",
+      "child_columns": "partition_key,contract_type",
+      "parent_columns": "partition_key,ct_code_user"
+    },
+    {
+      "constraint_id": 9261,
+      "constraint_name": "FK_REPO_023",
+      "constraint_type": "E",
+      "source": "curve_type='R'",
+      "parent_table_name": "MKT_REFERENCE_CURVE",
+      "child_columns": "partition_key,curve_name",
+      "parent_columns": "partition_key,curve_name"
+    },
+    {
+      "constraint_id": 9262,
+      "constraint_name": "FK_REPO_024",
+      "constraint_type": "E",
+      "source": "curve_type='R'",
+      "parent_table_name": "MKT_REFERENCE_CURVE",
+      "child_columns": "partition_key,discount_curve_name",
+      "parent_columns": "partition_key,curve_name"
+    },
+    {
+      "constraint_id": 9245,
+      "constraint_name": "FK_REPO_002",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "DEAL_BOOK",
+      "child_columns": "partition_key,book_code",
+      "parent_columns": "partition_key,book_code"
+    },
+    {
+      "constraint_id": 9246,
+      "constraint_name": "FK_REPO_003",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "SECURITY",
+      "child_columns": "partition_key,security_reference",
+      "parent_columns": "partition_key,security_reference"
+    },
+    {
+      "constraint_id": 9247,
+      "constraint_name": "FK_REPO_004",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "ENTITY",
+      "child_columns": "partition_key,counterparty_code",
+      "parent_columns": "partition_key,entity_code"
+    },
+    {
+      "constraint_id": 9248,
+      "constraint_name": "FK_REPO_005",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "FAMILY",
+      "child_columns": "partition_key,family",
+      "parent_columns": "partition_key,family"
+    },
+    {
+      "constraint_id": 9249,
+      "constraint_name": "FK_REPO_006",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "IMPORT_SOURCE",
+      "child_columns": "import_source",
+      "parent_columns": "code"
+    },
+    {
+      "constraint_id": 9250,
+      "constraint_name": "FK_REPO_007",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "FDW_NETTING_AGREEMENT",
+      "child_columns": "partition_key,netting_agreement_ref",
+      "parent_columns": "partition_key,agreement_reference"
+    },
+    {
+      "constraint_id": 9251,
+      "constraint_name": "FK_REPO_008",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "CURRENCY",
+      "child_columns": "partition_key,securities_market_value_ccy",
+      "parent_columns": "partition_key,ccy_code"
+    },
+    {
+      "constraint_id": 9252,
+      "constraint_name": "FK_REPO_011",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "GL_STRATEGY",
+      "child_columns": "partition_key,gl_strategy_code",
+      "parent_columns": "partition_key,gl_strategy_code"
+    },
+    {
+      "constraint_id": 9253,
+      "constraint_name": "FK_REPO_012",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "CONTRACT_TYPES",
+      "child_columns": "partition_key,collateral_contract_type",
+      "parent_columns": "partition_key,ct_code_user"
+    },
+    {
+      "constraint_id": 9254,
+      "constraint_name": "FK_REPO_013",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "SECURITIZATION",
+      "child_columns": "partition_key,securitization_ref",
+      "parent_columns": "partition_key,contract_reference"
+    },
+    {
+      "constraint_id": 9255,
+      "constraint_name": "FK_REPO_014",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "COUNTRY",
+      "child_columns": "partition_key,risk_country",
+      "parent_columns": "partition_key,country_code"
+    },
+    {
+      "constraint_id": 9256,
+      "constraint_name": "FK_REPO_015",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "CURRENCY",
+      "child_columns": "partition_key,cash_currency",
+      "parent_columns": "partition_key,ccy_code"
+    },
+    {
+      "constraint_id": 9257,
+      "constraint_name": "FK_REPO_017",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "RATING_AGENCY",
+      "child_columns": "partition_key,lgd_rating_agency",
+      "parent_columns": "partition_key,agency_code"
+    },
+    {
+      "constraint_id": 9258,
+      "constraint_name": "FK_REPO_018",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "LGD_RATING",
+      "child_columns": "partition_key,lgd_rating_agency,lgd_rating",
+      "parent_columns": "partition_key,agency_code,rating"
+    },
+    {
+      "constraint_id": 9259,
+      "constraint_name": "FK_REPO_019",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "COUNTRY",
+      "child_columns": "partition_key,central_bank",
+      "parent_columns": "partition_key,country_code"
+    },
+    {
+      "constraint_id": 9260,
+      "constraint_name": "FK_REPO_022",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "COUNTRY",
+      "child_columns": "partition_key,origination_country",
+      "parent_columns": "partition_key,country_code"
+    },
+    {
+      "constraint_id": 9263,
+      "constraint_name": "FK_REPO_027",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "ENTITY",
+      "child_columns": "partition_key,clearing_house_code",
+      "parent_columns": "partition_key,entity_code"
+    },
+    {
+      "constraint_id": 8524,
+      "constraint_name": "FK_REPO_030",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "TENOR",
+      "child_columns": "partition_key,fixing_periodicity",
+      "parent_columns": "partition_key,name"
+    },
+    {
+      "constraint_id": 8525,
+      "constraint_name": "FK_REPO_031",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "RATE_MARKET_CONVENTION",
+      "child_columns": "partition_key,rate_market_convention_id,curve_name,tenor",
+      "parent_columns": "partition_key,convention_id,curve_name,tenor"
+    },
+    {
+      "constraint_id": 14499,
+      "constraint_name": "FK_REPO_032",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "CALENDAR",
+      "child_columns": "calendar_code",
+      "parent_columns": "calendar_code"
+    },
+    {
+      "constraint_id": 16250,
+      "constraint_name": "FK_REPO_033",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "ENTITY",
+      "child_columns": "partition_key,tripartite_code",
+      "parent_columns": "partition_key,entity_code"
+    },
+    {
+      "constraint_id": 16784,
+      "constraint_name": "FK_REPO_034",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "TENOR",
+      "child_columns": "partition_key,capfloor_period_start",
+      "parent_columns": "partition_key,name"
+    },
+    {
+      "constraint_id": 16785,
+      "constraint_name": "FK_REPO_035",
+      "constraint_type": "R",
+      "source": null,
+      "parent_table_name": "TENOR",
+      "child_columns": "partition_key,capfloor_period_length",
+      "parent_columns": "partition_key,name"
+    },
+    {
+      "constraint_id": 9208,
+      "constraint_name": "CHK_REPO_017",
+      "constraint_type": "S",
+      "source": ":new.performing_status is null or :new.performing_status in (select code from functional_parameters where type='PERFORMING_STATUS')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9209,
+      "constraint_name": "CHK_REPO_018",
+      "constraint_type": "S",
+      "source": ":new.waterfall_seniority is null or :new.waterfall_seniority in (select data_used from parameters where type_parameter='BIS' and type_parameter_2='WATERFALL_SENIORITY')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9216,
+      "constraint_name": "CHK_REPO_025",
+      "constraint_type": "S",
+      "source": ":new.sub_type is null or :new.sub_type in (select sub_type from bis_sub_type where table_name =:table_name)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16713,
+      "constraint_name": "CHK_REPO_038",
+      "constraint_type": "S",
+      "source": "(:new.repo_type='R') or (:new.repo_type='RR' and (:new.margin_type is not null or :new.security_reference is not null or (:updating and exists (select /* +first_rows */ 1 from repo_portfolio where security_reference is not null and repo_reference = :new.contract_reference))))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16881,
+      "constraint_name": "CHK_REPO_039",
+      "constraint_type": "S",
+      "source": "nvl(( select first_value(ft) over(partition by ft) from (select 'F' ft from repo_portfolio rp, security b where b.security_family = 'B' and rp.repo_reference = :new.contract_reference and b.security_reference = rp.security_reference and b.issue_date > pack_install.get_reporting_date and (( :new.value_date is not null and :new.value_date < b.issue_date ) or :new.value_date is null) union select 'F' from security b where b.security_family = 'B' and b.security_reference = :new.security_reference and b.issue_date > pack_install.get_reporting_date and (( :new.value_date is not null and :new.value_date < b.issue_date ) or :new.value_date is null ))) ,'T') = 'T'",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17018,
+      "constraint_name": "CHK_REPO_044",
+      "constraint_type": "S",
+      "source": ":new.curve_name is null or exists (select 1 from mkt_ir_curve where curve_name=:new.curve_name and ccy_code=:new.cash_currency)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17019,
+      "constraint_name": "CHK_REPO_045",
+      "constraint_type": "S",
+      "source": ":new.discount_curve_name is null or exists (select 1 from mkt_ir_curve where curve_name=:new.discount_curve_name and ccy_code=:new.cash_currency)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17232,
+      "constraint_name": "CHK_REPO_049",
+      "constraint_type": "S",
+      "source": "nvl(:new.tenor_based_frequency,'F')='T' or :new.interest_periodicity is null or :new.fixing_periodicity is null or nvl(:new.cash_fixing_rule,'B')<>'A' or :new.interest_periodicity='N' or decode(:new.interest_periodicity,'A',12,'S',6,'Q',3,'M',1,-1)=(select nvl(max(case when nvl(day,0)!=0 then 0 else (nvl(year,0)*12+nvl(month,0)) end),0) from tenor t where t.name=:new.fixing_periodicity)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17233,
+      "constraint_name": "CHK_REPO_050",
+      "constraint_type": "S",
+      "source": ":new.cash_fixing_rule!='A' or nvl(:new.tenor_based_frequency,'F')='F' or :new.interest_period_tenor is null or :new.fixing_period_tenor is null or 0=(select min(case when ym2=0 and d2 in (0,1) then 0 when (d1=0 and d2!=0) or (d1!=0 and d2=0) or (ym1=0 and ym2!=0) or (ym1!=0 and ym2=0) then 1 when ym2!=0 and mod(ym1,ym2)!=0 then 1 when d2!=0 and mod(d1,d2)!=0 then 1 when ym1!=0 and d1!=0 and d1*decode(ym2,0,1,ym2) != decode(d2,0,1,d2)*ym1 then 1 else 0 end) from (select nvl(abs(pack_tenor.parse_tenor(:new.interest_period_tenor,'y')),0)*12+nvl(abs(pack_tenor.parse_tenor(:new.interest_period_tenor,'m')),0) ym1, nvl(abs(pack_tenor.parse_tenor(:new.interest_period_tenor,'d')),0) d1, nvl(abs(pack_tenor.parse_tenor(:new.fixing_period_tenor,'y')),0)*12+nvl(abs(pack_tenor.parse_tenor(:new.fixing_period_tenor,'m')),0) ym2, nvl(abs(pack_tenor.parse_tenor(:new.fixing_period_tenor,'d')),0) d2 from dual))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 9516,
+      "constraint_name": "CHK_REPO_061",
+      "constraint_type": "S",
+      "source": ":new.liq_sub_type is null or :new.liq_sub_type in (select liq_sub_type from liq_stype_tname where table_name='REPO')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 11923,
+      "constraint_name": "CHK_REPO_062",
+      "constraint_type": "S",
+      "source": ":new.encumbrance_code is null or exists (select 1 from functional_parameters where type = 'ASSET_ENCUMBRANCE' and sub_type = 'ENCUMBRANCE_STATUS' and code = :new.encumbrance_code)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 13908,
+      "constraint_name": "CHK_REPO_072",
+      "constraint_type": "S",
+      "source": ":new.security_reference is null or not exists (select 1 from repo_portfolio  where repo_reference = :new.contract_reference)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16721,
+      "constraint_name": "CHK_REPO_092",
+      "constraint_type": "S",
+      "source": " :new.margin_type is null or (:new.cash_nominal = 0 and :new.cash_fair_value = 0 and :new.security_reference is not null) or (:new.security_reference is null and not exists (select 1 from repo_portfolio where repo_reference = :new.contract_reference) and :new.cash_nominal is not null and :new.cash_nominal >= 0)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17021,
+      "constraint_name": "CHK_REPO_093",
+      "constraint_type": "S",
+      "source": ":new.curve_name is null or :new.discount_curve_name is null or :new.discount_curve_name=:new.curve_name or exists (select 1 from mkt_ir_curve where mkt_ir_curve.curve_name=:new.curve_name and (alias_curve_name is null or alias_curve_name!=:new.discount_curve_name))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17022,
+      "constraint_name": "CHK_REPO_094",
+      "constraint_type": "S",
+      "source": ":new.curve_name is null or :new.discount_curve_name is null or :new.discount_curve_name=:new.curve_name or exists (select 1 from mkt_ir_curve where mkt_ir_curve.curve_name=:new.discount_curve_name and (alias_curve_name is null or alias_curve_name!=:new.curve_name))",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17023,
+      "constraint_name": "CHK_REPO_095",
+      "constraint_type": "S",
+      "source": ":new.curve_name is null or :new.discount_curve_name is null or :new.discount_curve_name=:new.curve_name or nvl((select first_value(alias_curve_name) over(partition by curve_name) from mkt_ir_curve where mkt_ir_curve.curve_name=:new.curve_name),'x')!=nvl((select first_value(alias_curve_name) over(partition by curve_name) from mkt_ir_curve where mkt_ir_curve.curve_name=:new.discount_curve_name),'y')",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16826,
+      "constraint_name": "CHK_REPO_108",
+      "constraint_type": "S",
+      "source": ":new.slending is null or :new.slending in (select slending from bis_slending)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 16642,
+      "constraint_name": "CHK_REPO_109",
+      "constraint_type": "S",
+      "source": ":new.sub_type_ccf is null or :new.sub_type_ccf in (select sub_type from bis_sub_type where table_name =:table_name)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    },
+    {
+      "constraint_id": 17236,
+      "constraint_name": "CHK_REPO_111",
+      "constraint_type": "S",
+      "source": ":new.counterparty_code is null or nvl(pack_parameters.get_administration_parameters('RECHECK','RCO_FK_PARENT_VALID'),'N')='N' or exists(select 1 from entity e where e.entity_code=:new.counterparty_code and e.check_error_status_v=0)",
+      "parent_table_name": null,
+      "child_columns": null,
+      "parent_columns": null
+    }
+  ],
+  "sample_row_count": 5
+}

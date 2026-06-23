@@ -1,0 +1,74 @@
+[
+  {
+    "table": "SECURITY",
+    "columns": 283,
+    "constraints": 230,
+    "sample_rows": 4,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SECURITY.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SECURITY.xml"
+  },
+  {
+    "table": "SECURITY_POSITIONS",
+    "columns": 218,
+    "constraints": 70,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SECURITY_POSITIONS.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SECURITY_POSITIONS.xml"
+  },
+  {
+    "table": "LOANDEPO",
+    "columns": 433,
+    "constraints": 346,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\LOANDEPO.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\LOANDEPO.xml"
+  },
+  {
+    "table": "ACCOUNT",
+    "columns": 257,
+    "constraints": 145,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\ACCOUNT.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\ACCOUNT.xml"
+  },
+  {
+    "table": "REPO",
+    "columns": 236,
+    "constraints": 136,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\REPO.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\REPO.xml"
+  },
+  {
+    "table": "OPTIONS",
+    "columns": 214,
+    "constraints": 119,
+    "sample_rows": 1,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\OPTIONS.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\OPTIONS.xml"
+  },
+  {
+    "table": "SWAP",
+    "columns": 343,
+    "constraints": 301,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SWAP.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\SWAP.xml"
+  },
+  {
+    "table": "FUTURE",
+    "columns": 215,
+    "constraints": 130,
+    "sample_rows": 1,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FUTURE.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FUTURE.xml"
+  },
+  {
+    "table": "FOREX",
+    "columns": 213,
+    "constraints": 102,
+    "sample_rows": 5,
+    "csv": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FOREX.csv",
+    "xml": "C:\\Users\\MehdiManjour\\cdc-contract-db\\data\\FOREX.xml"
+  }
+]

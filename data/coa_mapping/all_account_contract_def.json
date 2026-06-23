@@ -1,0 +1,1332 @@
+[
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 1,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEREGL' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 2,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEAUTR' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 3,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMESALA' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 4,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEELAI' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 5,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEPROM' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 6,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEPPAS' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 7,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEPPTZ' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 8,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEPCEL' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 9,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMECONV' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES CREDITS - Mat",
+    "run_order": 10,
+    "is_valid": "T",
+    "sql_expression": "contract_type IN ('LOANSEMPLOYE','LOANPERSONAL','LOANCONSAUTO','LOANREFINANC','LOANEQUIPMNT','LOANBAILMOBL','LOANEXPFINAN','LOANCASHCRED','LOANAGRICOLE','LOANPGEGARAN','LOANTRADFINA','LOANOTHERCUS','LOANSTANDBYC','LOANCARDDEFE','LOANAFFACTUR','LOANESCOMPTE','LOANOPELEASE','LOANREVOLVIN','LOANCONSFACI','TRSYPRETSPPR','LOANHOMEPPEL')\n and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DECOUVERTS",
+    "run_order": 12,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'LOANOVERDRAF' and (dim9 in ('B1', 'B2') or dim9 is null) and (import_source != 'PNU')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT DOUTEUX",
+    "run_order": 31,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'LOANOVERDRAF' and dim9 = 'B3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT DOUTEUX - Mat",
+    "run_order": 62,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('LOANHOMEREGL','LOANHOMEAUTR','LOANHOMESALA','LOANHOMEELAI','LOANHOMEPROM','LOANHOMEPPAS','LOANHOMEPPTZ','LOANHOMEPCEL','LOANHOMECONV','LOANSEMPLOYE','LOANPERSONAL','LOANCONSAUTO','LOANREFINANC','LOANEQUIPMNT','LOANBAILMOBL','LOANEXPFINAN','LOANCASHCRED','LOANAGRICOLE','LOANPGEGARAN','LOANTRADFINA','LOANOTHERCUS','LOANSTANDBYC','LOANCARDDEFE','LOANAFFACTUR','LOANESCOMPTE','LOANOPELEASE','LOANREVOLVIN','LOANCONSFACI','TRSYPRETSPPR','LOANHOMEPPEL')\n and dim9 = 'B3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR TITRES SENIOR",
+    "run_order": 68,
+    "is_valid": "T",
+    "sql_expression": "repo.contract_type = 'SECUREVRREPO' and repo.dim1 = 'BONDSNPREF'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR TITRES SENIOR",
+    "run_order": 69,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'BONDSUNSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR COVERED BONDS",
+    "run_order": 70,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'BONDCOVERD'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR ABS",
+    "run_order": 71,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'ABSAUTOMOB'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR ABS",
+    "run_order": 72,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'ABSRMBSSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR ABS",
+    "run_order": 73,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'ABSCMBSSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR ABS",
+    "run_order": 74,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'ABSOTHEABS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 75,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OTHERSECTY'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 76,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OTHERSCDCP'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 77,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'SUBORDOAT1'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 78,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'SUBORDONT2'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 79,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'SUBORDOAUT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 80,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OPCVMACTIO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 81,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OPCVMOBLIG'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 82,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OPCVMMONET'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 83,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'OPCVMAUTRE'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 84,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'AUTREFONDS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE SUR AUTRES TITRES",
+    "run_order": 85,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREVRREPO' and repo.dim1 = 'SHAREACTIO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES - Actif",
+    "run_order": 88,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'TRSYACCTLORO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "NOSTRI INTERBANCAIRES",
+    "run_order": 89,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'TRSYACCNOSTR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS EVERGREEN CT",
+    "run_order": 90,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPEVERGREN' and (maturity_date - pack_install.get_reporting_date()) < 365 and nominal >0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRET INTERBANCAIRES CT",
+    "run_order": 91,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'TRSYLOANOTHE' and (maturity_date < value_date + 370)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS INTERBANCAIRES CT",
+    "run_order": 92,
+    "is_valid": "T",
+    "sql_expression": "Contract_type = 'MKTFBORROWJ' and contract_reference like 'Loan%' and nominal >=0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CD-CP",
+    "run_order": 93,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 = 'OTHERSCDCP' and bond.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS INTERBANCAIRES MLT - Mat",
+    "run_order": 94,
+    "is_valid": "T",
+    "sql_expression": "nominal >=0 AND contract_type in ('AVAMICLAUTRE','AVAMICLEMIPE','AVAMICLLEADD','AVAMICLMOZAI','AVAMICLORCHE','AVAMICLORDIN','AVAMICLPERCA','AVAMICLSCAVE','AVAMICLSLEPO','AVAMICLSOCIE','AVAMICLSPELO','AVAMICLSPEPO','AVAMICLSSCEL','AVAMICLSTIWI','AVAMISTAUTRE','AVAMISTLEADD','AVAMISTMOZAI','AVAMISTORCHE','AVAMISTORDIN','AVAMISTSLEPO','AVAMISTSOCIE','AVAMISTSPELO','AVAMISTSPEPO','AVAMISTSSCEL','AVAGLOBCLASS','AVAGLOBSPAUT','AVAGLOBSPCEB','AVAGLOBSPCRH','AVAGLOBSPSFH','IGRPAVANAAFE','IGRPBFICACIB','IGRPGRNBONDS','IGRPCASAZCUO','AVAGLOBSPBEI','AVAGLOBSPCDC','AVAGLOBSUCPR')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS EVERGREEN MLT",
+    "run_order": 96,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPEVERGREN' and (maturity_date -pack_install.get_reporting_date()) >=  365 and nominal >0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS INTERBANCAIRES MLT - Mat",
+    "run_order": 97,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'TRSYLOANOTHE' and maturity_date -value_date >= 370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES INTRAGROUPES CT (NON ELIGIBLES AUX RESERVES)",
+    "run_order": 97.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.dim2 <> '99999' and maturity_date-value_date <370 and (security_positions.dim1 like 'BOND%' or security_positions.dim1 like 'OTHER%' or security_positions.dim1 like 'ABS%')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES INTRAGROUPES MLT (NON ELIGIBLES AUX RESERVES)",
+    "run_order": 98,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.dim2 <> '99999' and maturity_date-value_date >=370 and (security_positions.dim1 like 'BOND%' or security_positions.dim1 like 'OTHER%' or security_positions.dim1 like 'ABS%')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES INTRAGROUPES MLT (NON ELIGIBLES AUX RESERVES)-Eq",
+    "run_order": 98.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.dim2 <> '99999' and (security_positions.dim1 like 'BOND%' or security_positions.dim1 like 'OTHER%' or security_positions.dim1 like 'ABS%' or security_positions.dim1 like 'SHAREACTIO%')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES INTRAGROUPES MLT (NON ELIGIBLES AUX RESERVES) - Action",
+    "run_order": 99,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim2 <> 99999",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES SENIORS",
+    "run_order": 101,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 IN ('BONDSNPREF','BONDSUNSEC') and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COVERED BONDS",
+    "run_order": 102,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1= 'BONDCOVERD' and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "ABS",
+    "run_order": 104,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 in ('ABSAUTOMOB','ABSRMBSSEC','ABSCMBSSEC','ABSOTHEABS') and bond.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "ABS - Eq",
+    "run_order": 105,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 in ('ABSAUTOMOB','ABSRMBSSEC','ABSCMBSSEC','ABSOTHEABS') and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES SENIORS - Eq",
+    "run_order": 106,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 IN ('BONDSNPREF','BONDSUNSEC') and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COVERED BONDS - Eq",
+    "run_order": 107,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1= 'BONDCOVERD' and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "ACTIONS",
+    "run_order": 108,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 ='SHAREACTIO' and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "ACTIONS Bond",
+    "run_order": 109,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and BOND.dim1 ='SHAREACTIO' and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "OPCVM",
+    "run_order": 110,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 IN ('OPCVMACTIO','OPCVMOBLIG','OPCVMMONET','OPCVMAUTRE','AUTREFONDS')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES TITRES - Eq",
+    "run_order": 112,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 IN ('OTHERSECTY','OTHERSCDCP','SUBORDOAT1','SUBORDONT2','SUBORDOAUT') and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES TITRES - Bond",
+    "run_order": 113,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 IN ('OTHERSECTY','OTHERSCDCP','SUBORDOAT1','SUBORDONT2','SUBORDOAUT') and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PARTICIPATIONS - Eq",
+    "run_order": 117,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1='SHAREACTIO' and equity.dim2 <> '9999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PARTICIPATIONS - Bond",
+    "run_order": 118,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1='SHAREACTIO' and bond.dim2 <> '9999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES TITRES - Action",
+    "run_order": 119,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and equity.dim1 = 'SUBORDOAUT' and equity.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "IIMMOBILISATION",
+    "run_order": 121,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAIMMOCORP'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "IIMMOBILISATION",
+    "run_order": 122,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAIMMOINCO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PARTICIPATIONS",
+    "run_order": 123,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAPARTICIP'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CAISSE",
+    "run_order": 124,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHACASHNOTE'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PROVISION D ACTIFS",
+    "run_order": 125,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHPROVISION'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE ACTIF",
+    "run_order": 126,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAOTHERASS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE ACTIF",
+    "run_order": 127,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHADIVIDREC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE ACTIF",
+    "run_order": 128,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAIFRSADJU'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE ACTIF",
+    "run_order": 129,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHADEFERTAX'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COMPTES DE REGUL - éléments à recevoir",
+    "run_order": 130,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHAREGULAUT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PROVISION D'ACTIFS",
+    "run_order": 131,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHPROVISION'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DEPOTS A VUE",
+    "run_order": 132,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'DEPOSIGHTAUT' and balance <=0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LIVRETS",
+    "run_order": 133,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'DEPOREMUNECH'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "VENTES A DECOUVERT",
+    "run_order": 134,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUSHORTSAL'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DEPORTS A TERME AVEC PREAVIS 32J",
+    "run_order": 135,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DEPOTERMEAUT' and dim3 >= 32",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 136,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'AVAGLOBSPBEI'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 137,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'AVAGLOBSUCPR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 138,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'AVAGLOBSPCDC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 139,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPBFICACIB'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 140,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPCASAZCUO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 141,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPAVANAAFE'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS INTERBANCAIRES ADOSSES A L ACTIVITE CLIENTELE",
+    "run_order": 142,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPGRNBONDS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DEPOTS A TERME SECURISE",
+    "run_order": 143,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DEPOTERMSECU'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DEPORTS A TERME AVEC PREAVIS >32J",
+    "run_order": 144,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DEPOTERMEAUT' and dim3 >= 32",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES ACTIFS-A",
+    "run_order": 145,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 IN ('OTHAOTHERASS','OTHADIVIDREC','OTHAIFRSADJU','OTHADEFERTAX','OTHACFRUFGDR')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES ACTIFS-A-ECH",
+    "run_order": 145.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'OTHACFRUFGDR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LIVRETS ",
+    "run_order": 146,
+    "is_valid": "T",
+    "sql_expression": "account.account_type IN ('DEPOREMUNECH','DEPOLIVREORD','DEPOLIVREJEU','DEPOLIVRETLA','DEPOCOMPTCEL','DEPOLIVRELDD','DEPOLIVRELEP','DEPOPLANSPEL','DEPOPLANSPEP')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LIVRETS-ECH",
+    "run_order": 146.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type IN ('DEPOREMUNECH','DEPOLIVREORD','DEPOLIVREJEU','DEPOLIVRETLA','DEPOCOMPTCEL','DEPOLIVRELDD','DEPOLIVRELEP','DEPOPLANSPEL','DEPOPLANSPEP')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMP INTERBANCAIRES ADOSSES CLIENTELE",
+    "run_order": 147,
+    "is_valid": "T",
+    "sql_expression": "CONTRACT_TYPE in ('AVAGLOBSPBEI','AVAGLOBSUCPR','AVAGLOBSPCDC','IGRPBFICACIB','IGRPCASAZCUO','IGRPAVANAAFE','IGRPGRNBONDS')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DEPOTS A TERME",
+    "run_order": 148,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DEPOTERMEAUT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR TITRES SENIOR",
+    "run_order": 149,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'BONDSNPREF'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR TITRES SENIOR",
+    "run_order": 150,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'BONDSUNSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR COVERED BONDS",
+    "run_order": 151,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'BONDCOVERD'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR ABS",
+    "run_order": 152,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'ABSAUTOMOB'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR ABS",
+    "run_order": 153,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'ABSRMBSSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR ABS",
+    "run_order": 154,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'ABSCMBSSEC'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR ABS",
+    "run_order": 155,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'ABSOTHEABS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 156,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OTHERSECTY'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 157,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OTHERSCDCP'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 158,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'SUBORDOAT1'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 159,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'SUBORDONT2'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 160,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OPCVMACTIO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 161,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OPCVMOBLIG'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 162,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OPCVMMONET'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 163,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'OPCVMAUTRE'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 164,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'AUTREFONDS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 165,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'SHAREACTIO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO SUR AUTRES TITRES",
+    "run_order": 165.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUREPOREPO' and repo.dim1 = 'SUBORDOAUT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "NOSTRI INTERBANCAIRES-P",
+    "run_order": 166,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'MKTFACCNOSTR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES-P",
+    "run_order": 167,
+    "is_valid": "T",
+    "sql_expression": "account.account_type in ('MKTFACCTLORO','IGRPOFIAUTRE','IGRPDEPORESV','IGRPDEPOTLCR')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES-P-ECH",
+    "run_order": 167.5,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('IGRPDEPORESV','IGRPDEPOTLCR')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES",
+    "run_order": 168,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'MKTFACCTLORO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES",
+    "run_order": 169,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'IGRPOFIAUTRE'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "NOSTRI INTERBANCAIRES",
+    "run_order": 170,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFACCNOSTR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT EVERGREEN CT",
+    "run_order": 171,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPEVERGREN' and (maturity_date - pack_install.get_reporting_date()) <  365 and nominal < 0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES CT COLLAT",
+    "run_order": 172,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROAUT' and dim4 = '01' and (maturity_date-value_date) <370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES CT NCOLLAT",
+    "run_order": 173,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROAUT' and nvl(dim4,'n/a') <> '01' and (maturity_date-value_date) <370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES CT NCOLLAT",
+    "run_order": 174,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROWJ' and contract_reference like 'Funding%'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMISSIONS CT  COLLAT",
+    "run_order": 210,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFISSUANCE' and security_positions.dim4 = '01' and (maturity_date-issue_date<370)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMISSIONS CT NON COLLAT",
+    "run_order": 211,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFISSUANCE' and security_positions.dim4 = '02' and (maturity_date-issue_date<370)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMISSIONS MLT NON COLLAT -Eq",
+    "run_order": 212,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFISSUANCE' and security_positions.dim4 = '02' and equity.security_family = 'E'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS EVERGREEN MLT",
+    "run_order": 214,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPEVERGREN' and (maturity_date - pack_install.get_reporting_date()) >= 365 and nominal <0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT",
+    "run_order": 215,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROAUT' and dim4 = '01' and (maturity_date-value_date) >=370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT",
+    "run_order": 216,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('MKTFBORRBDCE','MKTFBORROBE','MKTFBORROCDC','MKTFBORROSC','MKTFBORROSF') and dim4 = '01'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTBANCAIRES MLT NON COL",
+    "run_order": 217,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('AVAMISTLEADD','AVAGLOBSPSFH','AVAGLOBCLASS','AVAMISTORCHE','AVAGLOBSPCRH','AVAMISTAUTRE','AVAMICLSPELO','AVAMICLORCHE','AVAMICLEMIPE','AVAMISTSPEPO','AVAMICLAUTRE','AVAMISTORDIN','AVAMISTSLEPO','AVAMISTSPELO','AVAMICLSCAVE','AVAMISTMOZAI','AVAMISTSOCIE','AVAMISTSSCEL') and nominal <0",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTBANCAIRES MLT NON COL",
+    "run_order": 218,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROAUT' and nvl(dim4,'n/a') <> '01' and (maturity_date-value_date) >=370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT",
+    "run_order": 219,
+    "is_valid": "T",
+    "sql_expression": "contract_type IN ('MKTFBORRBDCE','MKTFBORROCDC') and dim4 = '02'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT LiqFac",
+    "run_order": 220,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFBORROBEI' and dim4 = '02'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNT INTERBANCAIRES MLT COLLAT Tit",
+    "run_order": 221,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('MKTFBORROSCF','MKTFBORROSFH') and bond.dim4 = '02'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DIFFERENTIEL EPARGNE AVANCE - PASSIF",
+    "run_order": 250,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPDEAPASSI'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMISSIONS MLT  COLLAT",
+    "run_order": 253,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFISSUANCE' and security_positions.dim4 = '01' and (maturity_date-issue_date>=370)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMISSIONS MLT NON COLLAT",
+    "run_order": 254,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'MKTFISSUANCE' and security_positions.dim4 = '02' and (maturity_date-issue_date>=370)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "DIFFERENTIEL EPARGNE AVANCE - ACTIF",
+    "run_order": 255,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'IGRPDEAACTIF'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CAPITAUX PROPRES",
+    "run_order": 257,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'EQTYCAPITALS'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CAPITAUX PROPRES",
+    "run_order": 258,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'EQTYRESERVES'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CAPITAUX PROPRES",
+    "run_order": 259,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'EQTYRETEARNG'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CAPITAUX PROPRES",
+    "run_order": 259.5,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'EQTYNETINCOM'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES PASSIFS-P Mat",
+    "run_order": 260,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('DEPOBONCAISS','IGRPDEPOFGDR')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES PASSIFS-P",
+    "run_order": 260.5,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 in ('OTHLIFRSADJU' , 'DEPOBONCAISS')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PROVISIONS DE PASSIF",
+    "run_order": 261,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 in ('OTHLPRORSKCH','OTHLPROVFISC','OTHLPROVIPEL')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES PASSIFS-P",
+    "run_order": 262,
+    "is_valid": "T",
+    "sql_expression": "account.account_type in ('OTHLPROOPRSK','OTHLDEFERTAX','OTHLOTHERLIA','OTHLIFRSADJU')\nor account.attribute_1 in ('OTHLPROOPRSK','OTHLDEFERTAX','OTHLOTHERLIA','OTHLIFRSADJU')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "FX - Swap",
+    "run_order": 263,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DERIFXSWAPFX'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE PASSIF",
+    "run_order": 264,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHLDEFERTAX'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE PASSIF",
+    "run_order": 265,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHLOTHERLIA'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRE PASSIF",
+    "run_order": 266,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHLIFRSADJU'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COMPTES DE REGUL - éléments à livrer",
+    "run_order": 267,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OTHLREGULAUT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "FX - ExOpt",
+    "run_order": 268,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DERIFXOPTION'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "SWAP",
+    "run_order": 269,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('DERIRATESWAP','DERICCSWAPFX','DERISWAPEQIN')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "FX",
+    "run_order": 270,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DERIFXFORWRD'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "FX OPTIONS",
+    "run_order": 271,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DERIFXOPTION'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES DERIVES",
+    "run_order": 272,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'DERIRATECOLL'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "GARANTIES DONNEES",
+    "run_order": 273,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('OFFAGARCOMFI','OFFAGARIMMOB','OFFACREDNOTC','OFFAFINACONF')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "GARANTIES DONNEES",
+    "run_order": 274,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'GARIMMOB'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PNU (CREDITS SIGNES NON VERSES)",
+    "run_order": 275,
+    "is_valid": "T",
+    "sql_expression": "account.account_type in ('LOANOVERDRAF')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PNU (CREDITS SIGNES NON VERSES) Fac",
+    "run_order": 276,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('OFFACREDNOTC','OFFACREDSIGN','FOANSEMPLOYE','FOANCONSFACI','FOANHOMEELAI','FOANHOMEPPEL','FOANHOMECONV','FOANHOMEPROM','FOANOTHERCUS','FOANAGRICOLE','FOANPERSONAL','FOANHOMEPPAS','FOANHOMEPCEL','HOMEAUTR','HOMEPPTZ','CASHCRED','EQUIPMNT','OVERDRAF','REVOLVIN','ESCOMPTE')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PNU (CREDITS SIGNES NON VERSES) Mat",
+    "run_order": 277,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('LOANREVOLVIN','LOANEQUIPMNT','LOANCASHCRED','LOANHOMEAUTR','LOANESCOMPTE','LOANHOMEPPTZ','LOANAGRICOLE','LOANCONSFACI','LOANHOMECONV','LOANHOMEELAI','LOANHOMEPCEL','LOANHOMEPPAS','LOANHOMEPPEL','LOANHOMEPROM','LOANOTHERCUS','LOANPERSONAL','LOANSEMPLOYE')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREANCES DONNEES EN GARANTIE",
+    "run_order": 280,
+    "is_valid": "T",
+    "sql_expression": "contract_type in  ('OFFACOLGIVEN')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREANCES DONNEES EN GARANTIE-Compl",
+    "run_order": 280.5,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OFFACOLGIVEN'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "GARANTIES RECUES Fac",
+    "run_order": 284,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('OFFLCREDSIGN','OFFLCREDCONF')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "GARANTIES RECUES",
+    "run_order": 285,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 in ('OFFLCREDCONF','OFFLGARRECVD','OFFLCREDSIGN')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREANCES RECUES EN GARANTIE",
+    "run_order": 286,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'OFFLCOLRECVD'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREANCES RECUES EN GARANTIE-Compl",
+    "run_order": 286.5,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'OFFLCOLRECVD'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PROVISIONS CLIENTELE B1, B2",
+    "run_order": 288,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'LOANPROVB2'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PROVISIONS CLIENTELE B3",
+    "run_order": 289,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'LOANPROVB3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "APPELS DE MARGES - Actif",
+    "run_order": 290,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 in ('COLLCASHPODV','COLLCASHPOOT')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "APPELS DE MARGES - Passif",
+    "run_order": 291,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 in ('COLLCASHREDV','COLLCASHREOT')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT IMMO",
+    "run_order": 292,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'LOANHOMEPPEL' and dim9 <> 'B3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "AUTRES CREDITS",
+    "run_order": 293,
+    "is_valid": "F",
+    "sql_expression": "contract_type in ('LOANOTHERCUS','LOANPGEGARAN') and dim9 <> 'B3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CREDIT DOUTEUX",
+    "run_order": 294,
+    "is_valid": "F",
+    "sql_expression": "contract_type in ('LOANOTHERCUS','LOANPGEGARAN','LOANHOMEPPEL') and dim9 ='B3'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TRADE FINANCE-A",
+    "run_order": 300,
+    "is_valid": "F",
+    "sql_expression": "contract_type = 'LOANTRADFINA' and (dim9 in ('B1', 'B2') or dim9 is NULL)",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CD/CP",
+    "run_order": 340,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and security_positions.dim2 = '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "CENTRALISATION CDC",
+    "run_order": 400,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'CENTCDCLIVRA'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "APPELS DE MARGES-A",
+    "run_order": 410,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'COLLCASHPODV'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "APPELS DE MARGES-A",
+    "run_order": 411,
+    "is_valid": "T",
+    "sql_expression": "account.attribute_1 = 'COLLCASHPOOT'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "APPELS DE MARGES-P",
+    "run_order": 412,
+    "is_valid": "T",
+    "sql_expression": "account.account_type in ('COLLCASHREDV',\n'COLLCASHREOT')\nor account.attribute_1  in ('COLLCASHREDV',\n'COLLCASHREOT')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "LORI INTERBANCAIRES-A",
+    "run_order": 420,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'TRSYACCTLORO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "NOSTRI INTERBANCAIRES-A",
+    "run_order": 421,
+    "is_valid": "T",
+    "sql_expression": "account.account_type = 'TRSYACCNOSTR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "NOSTRI INTERBANCAIRES-A",
+    "run_order": 422,
+    "is_valid": "T",
+    "sql_expression": "account.account_type in ('RESVDEPOTSBC','RESVDEPOT')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRETS INTERBANCAIRES CT - Mat",
+    "run_order": 431,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'TRSYLOANOTHE' and maturity_date-value_date < 370",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRÊT ET TITRES SUBORDONNES - loan",
+    "run_order": 440,
+    "is_valid": "T",
+    "sql_expression": "contract_type in ('IGRPSUBORAT1','IGRPSUBORAUT')",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRÊT ET TITRES SUBORDONNES - position",
+    "run_order": 441,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUDETENUES' and bond.dim1 in ('SUBORDOAT1','SUBORDONT2','SUBORDOAUT') and security_positions.dim2 <> '99999'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "PRÊTS SECS",
+    "run_order": 600,
+    "is_valid": "T",
+    "sql_expression": "CONTRACT_TYPE = 'SECUPRETTITR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "EMPRUNTS SECS",
+    "run_order": 601,
+    "is_valid": "T",
+    "sql_expression": "CONTRACT_TYPE = 'SECUEMPRTITR'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COLLAT SWAPS",
+    "run_order": 602,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECUCOLLSWAP'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REPO usance",
+    "run_order": 603,
+    "is_valid": "T",
+    "sql_expression": "CONTRACT_TYPE = 'SECULIVYREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "REVERSE REPO usance",
+    "run_order": 604,
+    "is_valid": "T",
+    "sql_expression": "CONTRACT_TYPE = 'SECURECYREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES A RECEVOIR Eq",
+    "run_order": 606,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECURECNREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES A RECEVOIR Bond",
+    "run_order": 607,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECURECNREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES A LIVRER Bond",
+    "run_order": 608,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECULIVNREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "TITRES A LIVRER Eq",
+    "run_order": 609,
+    "is_valid": "T",
+    "sql_expression": "contract_type = 'SECULIVNREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COLLAT TITRES VERSES",
+    "run_order": 700,
+    "is_valid": "T",
+    "sql_expression": "contract_type in 'SECUCOLLREPO'",
+    "in_cortex_set": false
+  },
+  {
+    "coa_account_name": "COLLAT TITRES RECUS",
+    "run_order": 701,
+    "is_valid": "T",
+    "sql_expression": "contract_type in 'SECUCOLLREPO'",
+    "in_cortex_set": false
+  }
+]

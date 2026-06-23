@@ -1,0 +1,14 @@
+{
+  "oracle": {
+    "host": "YOUR_ORACLE_HOST",
+    "port": 1521,
+    "service_name": "YOUR_SERVICE_NAME",
+    "username": "YOUR_SCHEMA_USER",
+    "password": "YOUR_PASSWORD"
+  },
+  "connection_pool": {
+    "min": 1,
+    "max": 5,
+    "increment": 1
+  }
+}

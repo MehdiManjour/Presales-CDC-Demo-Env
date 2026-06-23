@@ -1,0 +1,203 @@
+[
+  {
+    "input_table": "LOANDEPO",
+    "cdc_key": {
+      "contract_type": "DEPOPLANSPEL",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "L",
+      "count": 40000,
+      "amount": 40000000000.68
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "LOANDEPO",
+    "cdc_key": {
+      "contract_type": "LOANTRADFINA",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "A",
+      "count": 5000,
+      "amount": 11999999999.87
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "LOANDEPO",
+    "cdc_key": {
+      "contract_type": "MKTFBORROAUT",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "L",
+      "count": 1000,
+      "amount": 5999999999.9
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "ACCOUNT",
+    "cdc_key": {
+      "account_type": "DEPOSIGHTAUT",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "L",
+      "count": 40000,
+      "amount": 49999999999.54
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "ACCOUNT",
+    "cdc_key": {
+      "account_type": "LOANOVERDRAF",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "A",
+      "count": 20000,
+      "amount": 38000000000.13
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "ACCOUNT",
+    "cdc_key": {
+      "account_type": "MKTFACCTLORO",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "side": "L",
+      "count": 1000,
+      "amount": 14000000000.1
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "SECURITY_POSITIONS",
+    "cdc_key": {
+      "security_family": "B",
+      "long_short": "L",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 8000,
+      "amount": 60000000000.12
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "SECURITY_POSITIONS",
+    "cdc_key": {
+      "security_family": "B",
+      "long_short": "S",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 500,
+      "amount": 34999999999.91
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "SECURITY_POSITIONS",
+    "cdc_key": {
+      "security_family": "E",
+      "long_short": "L",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 3000,
+      "amount": 34999999999.9
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "SECURITY_POSITIONS",
+    "cdc_key": {
+      "security_family": "F",
+      "long_short": "L",
+      "profile": null,
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 2000,
+      "amount": 24999999999.9
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "REPO",
+    "cdc_key": {
+      "repo_type": "R",
+      "contract_type": "SECUREPOREPO",
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 5000,
+      "amount": 25000000000.07
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "SWAP",
+    "cdc_key": {
+      "swap_type": "IRS",
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 8000,
+      "amount": 30000000000.16
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "OPTIONS",
+    "cdc_key": {
+      "contract_type": "OPTION",
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 1000,
+      "amount": 2000000000.11
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "FUTURE",
+    "cdc_key": {
+      "contract_type": "FUTURE",
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 3000,
+      "amount": 10000000000.2
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  },
+  {
+    "input_table": "FOREX",
+    "cdc_key": {
+      "contract_type": "DERIFXFORWRD",
+      "product_gl_criteria": null,
+      "family": null,
+      "count": 2500,
+      "amount": 5000000000.05
+    },
+    "matched_reference_rows": 0,
+    "proposed_accounts": []
+  }
+]

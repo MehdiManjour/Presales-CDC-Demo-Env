@@ -1,0 +1,96 @@
+[
+  {
+    "table_name": "LOANDEPO",
+    "contract_type": "DEPOPLANSPEL",
+    "count": 40000,
+    "amount": 40000000000.68
+  },
+  {
+    "table_name": "LOANDEPO",
+    "contract_type": "MKTFBORROAUT",
+    "count": 1000,
+    "amount": 5999999999.9
+  },
+  {
+    "table_name": "LOANDEPO",
+    "contract_type": "LOANTRADFINA",
+    "count": 5000,
+    "amount": 11999999999.87
+  },
+  {
+    "table_name": "ACCOUNT",
+    "contract_type": "DEPOSIGHTAUT",
+    "count": 40000,
+    "amount": 49999999999.54
+  },
+  {
+    "table_name": "ACCOUNT",
+    "contract_type": "MKTFACCTLORO",
+    "count": 1000,
+    "amount": 14000000000.1
+  },
+  {
+    "table_name": "ACCOUNT",
+    "contract_type": "LOANOVERDRAF",
+    "count": 20000,
+    "amount": 38000000000.13
+  },
+  {
+    "table_name": "REPO",
+    "contract_type": "SECUREPOREPO",
+    "count": 5000,
+    "amount": 25000000000.07
+  },
+  {
+    "table_name": "SWAP",
+    "contract_type": "IRS",
+    "count": 8000,
+    "amount": 30000000000.16
+  },
+  {
+    "table_name": "OPTIONS",
+    "contract_type": "OPTION",
+    "count": 1000,
+    "amount": 2000000000.11
+  },
+  {
+    "table_name": "FUTURE",
+    "contract_type": "FUTURE",
+    "count": 3000,
+    "amount": 10000000000.2
+  },
+  {
+    "table_name": "FOREX",
+    "contract_type": "DERIFXFORWRD",
+    "count": 2500,
+    "amount": 5000000000.05
+  },
+  {
+    "table_name": "SECURITY_POSITIONS",
+    "security_family": "B",
+    "long_short": "S",
+    "count": 500,
+    "amount": 34999999999.91
+  },
+  {
+    "table_name": "SECURITY_POSITIONS",
+    "security_family": "F",
+    "long_short": "L",
+    "count": 2000,
+    "amount": 24999999999.9
+  },
+  {
+    "table_name": "SECURITY_POSITIONS",
+    "security_family": "E",
+    "long_short": "L",
+    "count": 3000,
+    "amount": 34999999999.9
+  },
+  {
+    "table_name": "SECURITY_POSITIONS",
+    "security_family": "B",
+    "long_short": "L",
+    "count": 8000,
+    "amount": 60000000000.12
+  }
+]

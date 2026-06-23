@@ -1,0 +1,47 @@
+[
+  {
+    "input_table": "ACCOUNT",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "EXCHANGE_OPTION",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "FACILITY",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "FOREX",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "LIQUIDITY_FACILITY",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "LOANDEPO",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "REPO",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "SECURITY_POSITIONS",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  },
+  {
+    "input_table": "SWAP",
+    "dimension_name": "ATTRIBUTE_9",
+    "dimension_order": 1
+  }
+]

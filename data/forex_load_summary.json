@@ -1,0 +1,19 @@
+{
+  "table": "FOREX",
+  "inserted": 2500,
+  "total": 2500,
+  "errors": [],
+  "verified_cdc_rows": 2500,
+  "breakdown": [
+    {
+      "is_spot": "N",
+      "count": 2000,
+      "purchase_eur": 4000436755.34
+    },
+    {
+      "is_spot": "Y",
+      "count": 500,
+      "purchase_eur": 999563244.71
+    }
+  ]
+}
